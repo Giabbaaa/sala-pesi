@@ -2,322 +2,363 @@
  "source": "https://www.nutreetionlab.com/it/piatti/ca-326",
  "dishes": [
   {
-   "id": 2375,
-   "name": "Vellutata di Zucca e Patate",
+   "id": 2665,
+   "name": "Zuppa rustica di Legumi e Cereali",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/vellutata-di-zucca/pr-2375",
-   "desc": "Vellutata di zucca(zucca, patate, acqua, cipolla di tropea e brodo vegetale) con fragranti CROSTINI al SESAMO bianco e cremina di formaggio (PARMIGIANO REGGIANO 24 MESI, ALPIGIANA fresca e LATTE intero).",
-   "portion": 448,
-   "kcal": 370,
-   "p": 13,
-   "c": 62,
-   "f": 8,
-   "unknown": [],
+   "url": "https://www.nutreetionlab.com/it/piatti/zuppa-rustica-di-legumi-e-cereali/pr-2665",
+   "desc": "",
+   "portion": 450,
+   "kcal": 610,
+   "p": 25,
+   "c": 120,
+   "f": 4,
+   "unknown": [
+    "Fave"
+   ],
    "ok": true,
    "ing": [
     {
-     "name": "Zucca",
-     "g": 288
+     "name": "FARRO",
+     "g": 50
     },
     {
-     "name": "Patate",
-     "g": 115
+     "name": "ORZO",
+     "g": 85
     },
     {
-     "name": "Crostini al sesamo",
-     "g": 35
+     "name": "Lenticchie",
+     "g": 40
     },
     {
-     "name": "Parmigiano Reggiano 24 mesi",
-     "g": 10
+     "name": "Ceci",
+     "g": 30
     },
     {
-     "name": "Alpigiana",
-     "g": 10
+     "name": "Fagioli",
+     "g": 40
     },
     {
-     "name": "Cipolla di tropea",
-     "g": 6
-    }
-   ]
-  },
-  {
-   "id": 2378,
-   "name": "Treccia Salmone, Uovo e Avocado",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/hamburger-uovo-e-avocado/pr-2378",
-   "desc": "PANINO al LATTE con insalata valeriana fresca, UOVO all'occhio di bue, avocado hass e SALMONE affumicato.",
-   "portion": 325,
-   "kcal": 600,
-   "p": 37,
-   "c": 60,
-   "f": 24,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "PANINO al LATTE",
+     "name": "BRODO VEGETALE",
      "g": 100
     },
     {
-     "name": "SALMONE affumicato",
-     "g": 75
+     "name": "SEDANO",
+     "g": 10
     },
     {
-     "name": "UOVO",
-     "g": 60
+     "name": "Carote",
+     "g": 10
     },
     {
-     "name": "Valeriana",
-     "g": 50
+     "name": "Cipolla",
+     "g": 10
     },
     {
-     "name": "Avocado",
-     "g": 40
+     "name": "Fave",
+     "g": 10
     }
    ]
   },
   {
-   "id": 2432,
-   "name": "Tortelli Ricotta e Spinaci",
+   "id": 2553,
+   "name": "Triangolini Curry e Mango",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/tortelli-ricotta-e-spinaci/pr-2432",
-   "desc": "Tortelli di ricotta e spinaci mantecati con BURRO NOBILE e PARMIGIANO.",
-   "portion": 310,
-   "kcal": 930,
-   "p": 42,
-   "c": 88,
-   "f": 46,
-   "unknown": [],
+   "url": "https://www.nutreetionlab.com/it/piatti/triangolini-curry-e-mango/pr-2553",
+   "desc": "Letto di riso basmati e spinaci con triangolini vegani cotti in forno e SALSA AL CURRY E MANGO.",
+   "portion": 350,
+   "kcal": 330,
+   "p": 11,
+   "c": 64,
+   "f": 3,
+   "unknown": [
+    "Triangolini vegani"
+   ],
    "ok": true,
    "ing": [
     {
-     "name": "Tortelli",
-     "g": 250
+     "name": "Triangolini vegani",
+     "g": 120
     },
     {
-     "name": "BURRO",
-     "g": 15
+     "name": "Spinaci",
+     "g": 100
     },
     {
-     "name": "PARMIGIANO",
-     "g": 50
-    }
-   ]
-  },
-  {
-   "id": 1061,
-   "name": "Tonno Affumicato",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/pr-1061",
-   "desc": "Tonno affumicato servito con spinacino, cavolo cappuccio viola, riso venere, avocado e nocciole.Allergeni : Pesce e derivati. Frutta a guscio e derivati.Consumare entro 3 gg",
-   "portion": 0,
-   "kcal": 460,
-   "p": 20,
-   "c": 61,
-   "f": 16,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Riso Venere",
+     "name": "Riso basmati",
      "g": 70
     },
     {
-     "name": "Tonno Affumicato",
-     "g": 40
-    },
-    {
-     "name": "Cavolo cappuccio viola",
-     "g": 40
-    },
-    {
-     "name": "Spinacino",
-     "g": 30
-    },
-    {
-     "name": "Avocado",
-     "g": 30
-    },
-    {
-     "name": "Nocciole",
-     "g": 15
+     "name": "SALSA AL CURRY E MANGO",
+     "g": 20
     }
    ]
   },
   {
-   "id": 2427,
-   "name": "Spiedini di Pollo con Spinaci",
+   "id": 2438,
+   "name": "Treccia Emilia",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/spiedini-di-pollo-e-spinaci/pr-2427",
-   "desc": "Spiedini di pollo accompagnati da spinaci mantecati con burro e parmigiano",
-   "portion": 330,
-   "kcal": 430,
-   "p": 50,
-   "c": 2,
-   "f": 23,
+   "url": "https://www.nutreetionlab.com/it/piatti/treccia-emiliana/pr-2438",
+   "desc": "Fragrante TRECCIA RUSTICA farcita con mortadella, STRACCIATELLA, granella di PISTACCHIO.",
+   "portion": 325,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "unknown": [],
+   "ok": false,
+   "ing": []
+  },
+  {
+   "id": 2663,
+   "name": "Tacchino con Patate e Zucca",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/tacchino-con-patate-e-zucca/pr-2663",
+   "desc": "Straccetti di tacchino cotti a bassa temperatura accompagnati da patate e zucca al forno.",
+   "portion": 350,
+   "kcal": 350,
+   "p": 43,
+   "c": 40,
+   "f": 2,
    "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "Spiedini di pollo",
-     "g": 180
+     "name": "Tacchino",
+     "g": 160
     },
     {
-     "name": "Spinaci con burro e parmigiano",
+     "name": "Patate al forno",
      "g": 200
+    },
+    {
+     "name": "Zucca al forno",
+     "g": 100
     }
    ]
   },
   {
-   "id": 2659,
-   "name": "Pasta con Patate e Cozze",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/pasta-patate-e-cozze/pr-2659",
-   "desc": "PASTA MISTA condita con patate e COZZE.",
+   "id": 2537,
+   "name": "Rollè di Pollo con Verdure",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/rolle-di-pollo-con-verdure/pr-2537",
+   "desc": "",
    "portion": 350,
-   "kcal": 550,
-   "p": 25,
-   "c": 101,
-   "f": 3,
+   "kcal": 400,
+   "p": 56,
+   "c": 16,
+   "f": 11,
    "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "PASTA MISTA",
-     "g": 125
+     "name": "Fagottino di pollo ripieno",
+     "g": 220
     },
     {
-     "name": "Patate",
+     "name": "Speck PROVOLONE PANGRATTATO Salsa pollo",
+     "g": 20
+    },
+    {
+     "name": "Fondo bruno Scalogno BURRO Zucchine",
+     "g": 40
+    },
+    {
+     "name": "Melanzane",
+     "g": 40
+    },
+    {
+     "name": "Carote",
      "g": 50
     },
     {
-     "name": "Cozze",
-     "g": 75
+     "name": "Peperoni",
+     "g": 40
     }
    ]
   },
   {
-   "id": 1050,
-   "name": "Mazzancolle al Curry",
+   "id": 2664,
+   "name": "Risotto ai 4 Formaggi",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/risotto-ai-4-formaggi/pr-2664",
+   "desc": "Classico RISOTTO ai 4 FORMAGGI con PARMIGIANO, FONTINA, PECORINO e GORGONZOLA.",
+   "portion": 400,
+   "kcal": 580,
+   "p": 24,
+   "c": 79,
+   "f": 19,
+   "unknown": [
+    "FONTINA"
+   ],
+   "ok": true,
+   "ing": [
+    {
+     "name": "Riso carnaroli",
+     "g": 100
+    },
+    {
+     "name": "Brodo vegetale (carote, cipolla, SEDANO)",
+     "g": 10
+    },
+    {
+     "name": "FONTINA",
+     "g": 20
+    },
+    {
+     "name": "GORGONZOLA",
+     "g": 20
+    },
+    {
+     "name": "PARMIGIANO",
+     "g": 20
+    },
+    {
+     "name": "PECORINO",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": 2441,
+   "name": "Mezzi Rigatoni del Trabucco",
    "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/pr-1050",
-   "desc": "MAZZANCOLLE condite con curry, quinoa, zucchine e carote alla julienne saltate in padella con Olio Evo.",
+   "url": "https://www.nutreetionlab.com/it/piatti/pasta-con-orata-e-pomodori-secchi/pr-2441",
+   "desc": "Ragu' di ORATA, pomodori secchi su TORTIGLIONI mantecati con NOCI, menta e timo.",
    "portion": 350,
-   "kcal": 410,
-   "p": 37,
-   "c": 54,
+   "kcal": 300,
+   "p": 19,
+   "c": 14,
+   "f": 20,
+   "unknown": [
+    "TORTIGLIONI",
+    "Timo"
+   ],
+   "ok": true,
+   "ing": [
+    {
+     "name": "TORTIGLIONI",
+     "g": 100
+    },
+    {
+     "name": "ORATA",
+     "g": 70
+    },
+    {
+     "name": "Pomodori secchi",
+     "g": 20
+    },
+    {
+     "name": "NOCI",
+     "g": 15
+    },
+    {
+     "name": "Olio Evo 5 ml Menta",
+     "g": 3
+    },
+    {
+     "name": "Timo",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "id": 2662,
+   "name": "Merluzzo Arcobaleno",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/merluzzo-arcobaleno/pr-2662",
+   "desc": "Un fragrante filetto di MERLUZZO adagiato su riso venere e zucchine al forno. Il tutto rifinito da una scia di crema di peperoni.",
+   "portion": 350,
+   "kcal": 830,
+   "p": 41,
+   "c": 157,
    "f": 6,
    "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "MAZZANCOLLE",
-     "g": 140
+     "name": "Riso venere",
+     "g": 200
     },
     {
-     "name": "Zucchine",
-     "g": 75
+     "name": "MERLUZZO",
+     "g": 130
     },
     {
-     "name": "Carote",
-     "g": 75
+     "name": "Zucchine al forno",
+     "g": 100
     },
     {
-     "name": "Quinoa",
-     "g": 70
+     "name": "Crema di peperoni",
+     "g": 25
     }
    ]
   },
   {
-   "id": 2393,
-   "name": "Lasagne alla Bolognese",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/lasagne-alla-bolognese/pr-2393",
-   "desc": "Lasagna con ragu' (salsiccia, manzo, SEDANO, carote, cipolla e olio EVO), BESCIAMELLA (latte, burro, farina, sale) e PARMIGIANO REGGIANO.",
-   "portion": 330,
-   "kcal": 680,
-   "p": 38,
-   "c": 54,
-   "f": 33,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Ragu' di salsiccia",
-     "g": 120
-    },
-    {
-     "name": "BESCIAMELLA",
-     "g": 90
-    },
-    {
-     "name": "Pasta sfoglia",
-     "g": 80
-    },
-    {
-     "name": "PARMIGIANO REGGIANO",
-     "g": 40
-    }
-   ]
-  },
-  {
-   "id": 1138,
-   "name": "Funghi e Lenticchie",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/funghi-e-lenticchie/pr-1138",
-   "desc": "Insalata di funghi champignon con lenticchie, pomodori secchi e spinacino.Allergeni : Non presenti.Può contenere lattosio, uova, pesce, crostacei, soia frutta a guscio, traccie di sedano, semi di sesamo.Consumare entro 3 gg",
+   "id": 2286,
+   "name": "Insalata di Acciughe",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/insalata-di-acciughe/pr-2286",
+   "desc": "Insalata misticanza accompagnata da uova sode, acciughe sott'olio, crostini al sesamo e granella di mandorle tostate. PORZIONE (GRAMMATURA ALIMENTI CRUDI) : Uova 2 pz. ; Misticanza 40 g ; Acciughe 15 g ; Crostini al sesamo 15 g ; Mandorle tostate 10 g ; Acqua q.b. ; Allergeni : Uova e derivati. Pesce e derivati. Glutine. Sesamo e derivati. Frutta a guscio e derivati.Può contenere lattosio, uova, pesce, crostacei, soia frutta a guscio, traccie di sedano, semi di sesamo. DICHIARAZIONE NUTRIZIONALE Valori medi per : 100 g Porzione da g %* Energia kJ kcal ( kJ kcal) - %; Grassi g ( g) - %; Di cui acidi grassi saturi g ( g) - %; Carboidrati g ( g) - %; Di cui zuccheri g ( g) - %; Fibre g ( g) - %; Proteine g ( g) - %; Sale g ( g) - %; *Assunzioni di riferimento di un adulto medio (8400 kJ / 2000 kcal)PREPARAZIONE : Rimuovi la pellicola prima di consumare.Conservare in frigorifero tra +2°C e +6°C.Dopo l'apertura consumare entro 24 h.",
    "portion": 0,
-   "kcal": 220,
-   "p": 18,
-   "c": 38,
-   "f": 1,
-   "unknown": [],
+   "kcal": 160,
+   "p": 8,
+   "c": 16,
+   "f": 8,
+   "unknown": [
+    "Misticanza"
+   ],
    "ok": true,
    "ing": [
     {
-     "name": "Lenticchie",
-     "g": 180
+     "name": "Misticanza",
+     "g": 40
     },
     {
-     "name": "Funghi Champignon",
-     "g": 50
+     "name": "Acciughe",
+     "g": 15
+    },
+    {
+     "name": "Crostini al sesamo",
+     "g": 15
+    },
+    {
+     "name": "Mandorle tostate",
+     "g": 10
     }
    ]
   },
   {
-   "id": 2583,
-   "name": "Caserecce Nduja e Stracciatella",
+   "id": 2428,
+   "name": "Gramigna alla Salsiccia",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/caserecce-nduja-e-stracciatella/pr-2583",
-   "desc": "",
+   "url": "https://www.nutreetionlab.com/it/piatti/gramigna-panna-e-salsiccia/pr-2428",
+   "desc": "GRAMIGNA mantecata con salsiccia, salsa al pomodoro, PANNA E PARMIGIANO.",
    "portion": 350,
-   "kcal": 830,
-   "p": 24,
-   "c": 95,
-   "f": 39,
-   "unknown": [],
+   "kcal": 310,
+   "p": 12,
+   "c": 9,
+   "f": 24,
+   "unknown": [
+    "GRAMIGNA"
+   ],
    "ok": true,
    "ing": [
     {
-     "name": "CASERECCE",
+     "name": "GRAMIGNA",
      "g": 125
     },
     {
-     "name": "STRACCIATELLA",
-     "g": 50
+     "name": "SALSICCIA",
+     "g": 60
     },
     {
-     "name": "PESTO ALLA GENOVESE",
-     "g": 40
-    },
-    {
-     "name": "PINOLI GRANA PADANO Basilico Olio Evo Nduja",
-     "g": 10
+     "name": "PANNA+PARMIGIANO",
+     "g": 20
     }
    ]
   }
  ],
- "updated": "2026-11-24T21:33:53.659Z",
- "checked": "2026-11-25T19:00:38.465Z"
+ "updated": "2026-11-28T16:00:08.298Z",
+ "checked": "2026-11-28T16:00:08.298Z",
+ "week": "2026-11-30"
 }
