@@ -44,6 +44,27 @@
           "sets": []
         }
       ]
+    },
+    {
+      "id": "2026-11-29-squat-macchina",
+      "date": "2026-11-29",
+      "add": [
+        {
+          "ex": "Squat_Machine",
+          "sets": [
+            {
+              "kg": 47,
+              "reps": 10,
+              "eff": "giusto"
+            },
+            {
+              "kg": 47,
+              "reps": 10,
+              "eff": "giusto"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

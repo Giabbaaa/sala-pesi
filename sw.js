@@ -28,6 +28,8 @@ const ASSETS = [
 "img/ex/Barbell_Hip_Thrust_1.jpg",
 "img/ex/Hip_Thrust_Machine_0.jpg",
 "img/ex/Hip_Thrust_Machine_1.jpg",
+"img/ex/Squat_Machine_0.jpg",
+"img/ex/Squat_Machine_1.jpg",
 "img/ex/Barbell_Squat_0.jpg",
 "img/ex/Barbell_Squat_1.jpg",
 "img/ex/Bench_Dips_0.jpg",

@@ -163,7 +163,7 @@ export function exSettings(state, id) {
   return { inc, lb, plates: s.plates ?? (bar || PLATE_LOADED.includes(id)), base: s.base ?? (bar ? (e.bar ?? 20) : e.start ?? 0), note: s.note || '' };
 }
 // Attrezzi che si caricano con i dischi (oltre ai bilancieri)
-const PLATE_LOADED = ['Hip_Thrust_Machine', 'Leg_Press', 'Calf_Press_On_The_Leg_Press_Machine', 'Hack_Squat', 'Smith_Machine_Squat', 'Smith_Machine_Incline_Bench_Press', 'T-Bar_Row_with_Handle'];
+const PLATE_LOADED = ['Hip_Thrust_Machine', 'Squat_Machine', 'Leg_Press', 'Calf_Press_On_The_Leg_Press_Machine', 'Hack_Squat', 'Smith_Machine_Squat', 'Smith_Machine_Incline_Bench_Press', 'T-Bar_Row_with_Handle'];
 // Il salto più piccolo tra i carichi diversi segnati su questo esercizio (almeno 1 kg, al massimo quello tipico)
 const incCache = new WeakMap();
 function learnedInc(state, id, def) {

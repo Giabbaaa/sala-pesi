@@ -366,6 +366,12 @@ export const EXERCISES = [
     'Scendi controllato con le ginocchia in linea con le punte dei piedi.',
     'Risali spingendo con tutto il piede.',
     'Fermati prima se il ginocchio fa male.'], { inc: 5 }),
+  // macchina squat a dischi della palestra di Giabba (29/11): peso a vuoto 47 kg; immagini dell'hack squat
+  E('Squat_Machine', 'Squat alla macchina', 'quadricipiti', 'multi', { quadricipiti: 1, glutei: 0.5 }, 'Hack_Squat', 'macchina', [
+    'Schiena appoggiata, spalle sotto i cuscinetti, piedi alla larghezza delle spalle.',
+    'Scendi controllato con le ginocchia in linea con le punte dei piedi.',
+    'Risali spingendo con tutto il piede.',
+    'Fermati prima se il ginocchio fa male.'], { inc: 5, start: 47 }),
   E('Smith_Machine_Squat', 'Squat al multipower', 'quadricipiti', 'multi', { quadricipiti: 1, glutei: 0.5 }, 'Leg_Press', 'macchina', [
     'Bilanciere del multipower appoggiato sulle spalle, piedi leggermente avanti.',
     'Scendi piegando anche e ginocchia, schiena dritta.',
