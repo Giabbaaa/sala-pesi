@@ -450,6 +450,12 @@ export const EXERCISES = [
     'Spingi le anche verso l’alto fino a busto e cosce in linea, stringendo i glutei.',
     'Scendi controllato.',
     'Mento verso il petto, non inarcare la schiena in alto.'] ),
+  // macchina della palestra di Giabba (29/11): a dischi, resistenza di partenza 22 kg; immagini dell'hip thrust col bilanciere
+  E('Hip_Thrust_Machine', 'Hip thrust alla macchina', 'glutei', 'multi', { glutei: 1, femorali: 0.5 }, 'Barbell_Hip_Thrust', 'macchina', [
+    'Schiena alta contro lo schienale, cuscinetto sulle anche, piedi a terra alla larghezza delle spalle.',
+    'Spingi le anche verso l’alto fino a busto e cosce in linea, stringendo i glutei.',
+    'Scendi controllato.',
+    'Mento verso il petto, non inarcare la schiena in alto.'], { start: 22 }),
   E('Butt_Lift_Bridge', 'Ponte glutei', 'glutei', 'bw', { glutei: 1, femorali: 0.5 }, 'Barbell_Hip_Thrust', 'corpo', [
     'Sdraiato sulla schiena, ginocchia piegate, piedi a terra.',
     'Solleva il bacino stringendo i glutei fino a cosce e busto in linea.',

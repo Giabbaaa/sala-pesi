@@ -5,11 +5,44 @@
       "id": "2026-11-25-alzate-macchina",
       "date": "2026-11-25",
       "add": [
-        { "ex": "Machine_Lateral_Raise", "sets": [
-          { "kg": 32, "reps": 10, "eff": "giusto" },
-          { "kg": 36, "reps": 10, "eff": "limite" },
-          { "kg": 36, "reps": 8, "eff": "limite" }
-        ] }
+        {
+          "ex": "Machine_Lateral_Raise",
+          "sets": [
+            {
+              "kg": 32,
+              "reps": 10,
+              "eff": "giusto"
+            },
+            {
+              "kg": 36,
+              "reps": 10,
+              "eff": "limite"
+            },
+            {
+              "kg": 36,
+              "reps": 8,
+              "eff": "limite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-hip-thrust-macchina",
+      "date": "2026-11-29",
+      "note": "Hip thrust fatto alla macchina (resistenza di partenza 22 kg): segnati solo i dischi aggiunti. add vuoto: le versioni prima della 1.24 non conoscono l'esercizio e saltano la correzione.",
+      "fix": [
+        {
+          "ex": "Barbell_Hip_Thrust",
+          "to": "Hip_Thrust_Machine",
+          "kgAdd": 22
+        }
+      ],
+      "add": [
+        {
+          "ex": "Hip_Thrust_Machine",
+          "sets": []
+        }
       ]
     }
   ]

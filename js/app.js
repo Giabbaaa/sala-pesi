@@ -1086,7 +1086,7 @@ function viewImpostazioni() {
         <button class="ghost" data-act="snap" data-k="${x.k}">${ui.confirmSnap === x.k ? 'Conferma' : 'Ripristina'}</button></div>`; }).join('')}` : ''}
     <button class="danger" style="margin-top:14px" data-act="reset">${ui.confirmReset ? 'Tocca di nuovo per cancellare tutto' : 'Cancella tutti i dati'}</button>
   </section>
-  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.23 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
+  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.24 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
 }
 
 // I manubri di casa: peso del manico e dischi (servono per i pesi delle sedute a casa)
@@ -1676,13 +1676,15 @@ async function loadInbox() {
   for (const x of data?.items || []) {
     if (!x?.id || done.includes(x.id) || !x.date || x.date > t || x.date < E.addDays(t, -30)) continue;
     if (!(x.add || []).every(a => EX[a.ex] && Array.isArray(a.sets))) continue;   // esercizio non ancora nell'app: riprova dopo l'aggiornamento
+    if (!(x.fix || []).every(f => EX[f.ex] && (!f.to || EX[f.to]))) continue;
     if (!added.length) snapshot(JSON.stringify(state), 'prima di aggiungere le serie dalla chat');
     applyInbox(x); done.push(x.id);
-    added.push(...x.add.map(a => `${EX[a.ex].name} (${dayLabel(x.date).toLowerCase()})`));
+    added.push(...(x.add || []).filter(a => a.sets.length).map(a => `${EX[a.ex].name} (${dayLabel(x.date).toLowerCase()})`));
+    added.push(...(x.fix || []).map(f => `${EX[f.to || f.ex].name}${f.kgAdd ? ` (+${kg(f.kgAdd)} kg)` : ''}`));
   }
   if (!added.length) return;
   save(); render(); ghBackup();
-  toast(`Aggiunto dalla chat: ${added.join(', ')}`);
+  toast(`Dalla chat: ${added.join(', ')}`);
 }
 function applyInbox(x) {
   // la giornata: quella aperta (oggi o un giorno passato in modifica), altrimenti quella salvata, altrimenti nuova
@@ -1691,7 +1693,16 @@ function applyInbox(x) {
   const cur = open || (saved ? fromSession(saved, x.date) : { date: x.date, items: [], reason: '', free: false, forced: true, deload: false, seed: null, cur: 0, view: 'list' });
   const times = cur.items.flatMap(i => (i.sets || []).map(z => z?.t)).filter(Boolean);
   let at = times.length ? Math.max(...times) + 3 * 60000 : E.parseDay(x.date).getTime() + 18 * 36e5;
-  for (const a of x.add) {
+  // correzioni: un esercizio segnato al posto di un altro (to) e/o peso da aggiungere a ogni serie (kgAdd, per esempio
+  // la resistenza di partenza della macchina). Le serie restano le stesse, con gli stessi orari.
+  for (const f of x.fix || []) {
+    const it = cur.items.find(i => i.id === f.ex && logged(i).length);
+    if (!it) continue;
+    if (f.to && f.to !== f.ex) Object.assign(it, { ...newItem(f.to, !!cur.home), planSets: it.planSets, sets: it.sets, ss: it.ss, skipped: it.skipped, added: it.added, learned: it.learned, id: f.to });
+    if (f.kgAdd) for (const z of it.sets) if (z && typeof z.kg === 'number') z.kg = Math.round((z.kg + f.kgAdd) * 100) / 100;
+    const l = logged(it).at(-1); if (l) it.kg = l.kg;
+  }
+  for (const a of x.add || []) {
     const same = cur.items.find(i => i.id === a.ex && logged(i).length >= a.sets.length && a.sets.every((z, k) => logged(i)[k]?.kg === z.kg && logged(i)[k]?.reps === z.reps));
     if (same) continue;   // già segnate
     const sets = a.sets.map(z => ({ kg: z.kg, reps: z.reps, eff: z.eff || 'giusto', t: (at += 150000) }));

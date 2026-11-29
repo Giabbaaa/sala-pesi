@@ -160,10 +160,10 @@ export function exSettings(state, id) {
   // più piccolo se dai pesi segnati si vede che l'attrezzo sale di meno. I vecchi valori scelti a mano non contano più.
   const inc = lb ? 15 * LB : learnedInc(state, id, e.inc || (e.equip === 'manubri' ? 2 : 2.5));
   // Calcolo dei dischi da solo per bilanciere e macchine a dischi (leg press); peso a vuoto con la pressione lunga
-  return { inc, lb, plates: s.plates ?? (bar || PLATE_LOADED.includes(id)), base: s.base ?? (bar ? (e.bar ?? 20) : 0), note: s.note || '' };
+  return { inc, lb, plates: s.plates ?? (bar || PLATE_LOADED.includes(id)), base: s.base ?? (bar ? (e.bar ?? 20) : e.start ?? 0), note: s.note || '' };
 }
 // Attrezzi che si caricano con i dischi (oltre ai bilancieri)
-const PLATE_LOADED = ['Leg_Press', 'Calf_Press_On_The_Leg_Press_Machine', 'Hack_Squat', 'Smith_Machine_Squat', 'Smith_Machine_Incline_Bench_Press', 'T-Bar_Row_with_Handle'];
+const PLATE_LOADED = ['Hip_Thrust_Machine', 'Leg_Press', 'Calf_Press_On_The_Leg_Press_Machine', 'Hack_Squat', 'Smith_Machine_Squat', 'Smith_Machine_Incline_Bench_Press', 'T-Bar_Row_with_Handle'];
 // Il salto più piccolo tra i carichi diversi segnati su questo esercizio (almeno 1 kg, al massimo quello tipico)
 const incCache = new WeakMap();
 function learnedInc(state, id, def) {
