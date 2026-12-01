@@ -698,6 +698,8 @@ function viewSession() {
 
     // Serie: tinta per numero di serie; sulle serie fatte si tocca lo sforzo per cambiarlo, di nuovo per toglierla
     html += `<div class="sets">`;
+    // esercizio saltato: il modo per tornare indietro subito sopra le serie, non in fondo alla pagina
+    if (it.skipped && !isDone(it)) html += `<div class="row between" style="margin:4px 0 10px"><span class="muted">Esercizio saltato</span><button class="primary" style="padding:10px 22px" data-act="skip" data-i="${idx}">Riprendi</button></div>`;
     const n = Math.max(it.planSets, it.sets.length);
     let activeShown = false;
     for (let i = 0; i < n; i++) {
@@ -733,7 +735,7 @@ function viewSession() {
     }
     html += `</div>
       <div class="ctrls" style="margin-top:8px"><button data-act="add-set" data-i="${idx}">+ serie</button>
-      ${!isDone(it) ? `<button data-act="skip" data-i="${idx}">${it.skipped ? 'Riprendi' : 'Salta'}</button>` : ''}</div>
+      ${!isDone(it) && !it.skipped ? `<button data-act="skip" data-i="${idx}">Salta</button>` : ''}</div>
     </div>`;
   }
   ui.flash = null; ui.infoAnim = null; ui.swapped = null; ui.flashCheck = null;
@@ -1086,7 +1088,7 @@ function viewImpostazioni() {
         <button class="ghost" data-act="snap" data-k="${x.k}">${ui.confirmSnap === x.k ? 'Conferma' : 'Ripristina'}</button></div>`; }).join('')}` : ''}
     <button class="danger" style="margin-top:14px" data-act="reset">${ui.confirmReset ? 'Tocca di nuovo per cancellare tutto' : 'Cancella tutti i dati'}</button>
   </section>
-  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.24 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
+  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.25 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
 }
 
 // I manubri di casa: peso del manico e dischi (servono per i pesi delle sedute a casa)
@@ -1706,6 +1708,10 @@ function applyInbox(x) {
     const same = cur.items.find(i => i.id === a.ex && logged(i).length >= a.sets.length && a.sets.every((z, k) => logged(i)[k]?.kg === z.kg && logged(i)[k]?.reps === z.reps));
     if (same) continue;   // già segnate
     const sets = a.sets.map(z => ({ kg: z.kg, reps: z.reps, eff: z.eff || 'giusto', t: (at += 150000) }));
+    // l'esercizio è già nella seduta senza serie (per esempio saltato): le serie vanno lì, senza doppione
+    const empty = sets.length && cur.items.find(i => i.id === a.ex && !logged(i).length);
+    if (empty) { Object.assign(empty, { sets, skipped: false, planSets: Math.max(empty.planSets || 0, sets.length), kg: sets.at(-1).kg }); continue; }
+    if (!sets.length) continue;
     cur.items.push({ ...newItem(a.ex, false), planSets: sets.length, sets, skipped: false, added: true, learned: true });
     if (x.date >= E.addDays(today(), -7)) E.learnChoice(state, { chosen: a.ex, today: x.date });   // scelta tua: conta per le priorità
   }

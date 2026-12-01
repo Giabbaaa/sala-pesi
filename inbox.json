@@ -65,6 +65,37 @@
           ]
         }
       ]
+    },
+    {
+      "id": "2026-12-01-alzate-cavo",
+      "date": "2026-12-01",
+      "add": [
+        {
+          "ex": "Cable_Seated_Lateral_Raise",
+          "sets": [
+            {
+              "kg": 2.5,
+              "reps": 10,
+              "eff": "giusto"
+            },
+            {
+              "kg": 5,
+              "reps": 10,
+              "eff": "giusto"
+            },
+            {
+              "kg": 7,
+              "reps": 10,
+              "eff": "giusto"
+            },
+            {
+              "kg": 7,
+              "reps": 10,
+              "eff": "giusto"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
