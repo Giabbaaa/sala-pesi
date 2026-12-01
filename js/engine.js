@@ -591,9 +591,9 @@ export function calendar(state, today = dayKey(), count = 6, now = Date.now()) {
   const behind = k => {
     if (!alta.length) return false;
     const w = sumLoads(H, addDays(k, -6), addDays(k, -1));
-    // contro il minimo (10), non l'obiettivo: con obiettivi più alti non si deve finire indietro ogni settimana
-    const lo = m => VOLUME.alta.min;
-    return alta.reduce((a, m) => a + Math.max(0, lo(m) - w[m]), 0) >= alta.reduce((a, m) => a + lo(m), 0) / 2;
+    // scelta di Giabba (1/12): per arrivare all'obiettivo una seduta in più, non sedute più lunghe. Indietro =
+    // almeno un muscolo ad alta priorità sotto il suo obiettivo (quello aggiustato) negli ultimi 7 giorni
+    return alta.some(m => w[m] < targetFor(state, m) - 0.5);
   };
   const inWin = k => { let n = 0; for (let i = 1; i <= 6; i++) if (H.hard.has(addDays(k, -i))) n++; return n; };
   // con 2 sedute a settimana almeno 3 giorni tra una e l'altra, così ogni muscolo lavora in due momenti distanti
@@ -616,7 +616,8 @@ export function calendar(state, today = dayKey(), count = 6, now = Date.now()) {
     const p = useful(k);
     if (!p) continue;
     const k1 = addDays(k, 1);
-    if (prefs.length && !pref(k) && pref(k1) && useful(k1)) continue;          // a parità, il giorno preferito
+    // a parità, il giorno preferito; se sei indietro sull'obiettivo no: la seduta in più viene prima dei giorni preferiti
+    if (prefs.length && !pref(k) && pref(k1) && useful(k1) && !behind(k)) continue;
     if (!H.hard.has(addDays(k, -1)) && pref(k) && pref(k1)) {
       const pp = useful(k, true);
       if (pp) {
@@ -1312,7 +1313,7 @@ function fillTime(state, items, plan, ctx, dur, warm, today, used) {
     const pl = planned();
     // pronti: recuperati del tutto (niente limite di recupero) e sotto il tetto anche con una serie in più
     const room = m => Math.min(10 - pl[m], capFor(state, m) - ctx.win7[m] - pl[m]);
-    const ok = m => allowed(m) && ctx.cap[m] >= 10 && !ctx.half[m] && room(m) >= 1 && poolOf(state, m).length;
+    const ok = m => allowed(m) && !(P[m] === 'minima' && !hasCompoundAnchor(state, m)) && ctx.cap[m] >= 10 && !ctx.half[m] && room(m) >= 1 && poolOf(state, m).length;
     let pick = null;
     for (const tier of ['alta', 'normale', 'minima']) {
       const c = MUSCLE_ORDER.filter(m => (P[m] || 'normale') === tier && ok(m))
