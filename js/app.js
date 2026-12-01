@@ -875,16 +875,16 @@ function viewPiano() {
     <div class="bar" style="margin:10px 0"><i style="width:${Math.min(100, ci.done / ci.length * 100)}%"></i></div>
     <p class="small muted" style="margin-bottom:6px">Traguardo del ciclo · lo calcola l’app</p>
     ${goalsHtml()}
-    <p class="small muted" style="margin-top:10px">Dopo 12 sedute punto di controllo (peso e vita), dopo ${ci.length} (o prima, se 3 esercizi sono fermi) 3 sedute di scarico, poi ciclo nuovo. Obiettivi di serie: livello ${E.levelOf(state) + 1} di 3.</p></section>
+    <p class="small muted" style="margin-top:10px">Dopo 12 sedute punto di controllo (peso e vita), dopo ${ci.length} (o prima, se 3 esercizi sono fermi) 3 sedute di scarico, poi ciclo nuovo. Gli obiettivi di serie si aggiornano ogni 2 settimane, muscolo per muscolo: il prossimo controllo il ${E.nextAdjust(state).split('-').reverse().slice(0, 2).join('/')}.</p></section>
 
   <h2>Serie per muscolo · ultimi 7 giorni</h2><section class="card">
-  ${MUSCLE_ORDER.map(m => { const t = E.targetFor(state, m); const v = Math.round(done7[m] * 2) / 2; const f = v / t;
-    // fascia in cui stare: da una seduta in meno (obiettivo × (sedute − 1) / sedute) al 120%; scala fino al 150%
+  ${MUSCLE_ORDER.map(m => { const t = E.targetFor(state, m), cap = E.capFor(state, m); const v = Math.round(done7[m] * 2) / 2;
+    // fascia in cui stare: da una seduta in meno (obiettivo × (sedute − 1) / sedute) fino al tetto; arancione solo sopra il tetto
     // per i muscoli a priorità minima basta il pavimento (2 serie a settimana, contando le indirette)
-    const lo = s.priority[m] === 'minima' ? E.FLOOR / t : (E.freqOf(state) - 1) / E.freqOf(state), sc = x => Math.min(100, x / 1.5 * 100);
+    const lo = s.priority[m] === 'minima' ? E.FLOOR : t * (E.freqOf(state) - 1) / E.freqOf(state), top = cap * 1.15, sc = x => Math.min(100, x / top * 100);
     return `<div class="mrow"><span>${MUSCLES[m].name}</span><span class="small muted">${kg(v)} / ${t}</span>
-      <div class="zbar ${f > 1.3 ? 'lv3' : f >= lo ? 'lv1' : 'lv2'}"><b style="left:${sc(lo)}%;width:${sc(1.2) - sc(lo)}%"></b><i style="width:${Math.max(v ? 2 : 0, sc(f))}%"></i></div></div>`; }).join('')}
-  <p class="small muted" style="margin-top:8px">La fascia chiara è la zona in cui stare. Poco prima di allenarti è normale essere all’inizio della fascia.</p>
+      <div class="zbar ${v > cap ? 'lv3' : v >= lo ? 'lv1' : 'lv2'}"><b style="left:${sc(lo)}%;width:${sc(cap) - sc(lo)}%"></b><i style="width:${Math.max(v ? 2 : 0, sc(v))}%"></i></div></div>`; }).join('')}
+  <p class="small muted" style="margin-top:8px">Il numero dopo la barra è l’obiettivo, la fascia chiara arriva fino al tetto: dentro la fascia va bene, arancione solo se lo superi.</p>
   </section>
 
   <h2>Ritmo</h2><section class="card stack">
@@ -1088,7 +1088,7 @@ function viewImpostazioni() {
         <button class="ghost" data-act="snap" data-k="${x.k}">${ui.confirmSnap === x.k ? 'Conferma' : 'Ripristina'}</button></div>`; }).join('')}` : ''}
     <button class="danger" style="margin-top:14px" data-act="reset">${ui.confirmReset ? 'Tocca di nuovo per cancellare tutto' : 'Cancella tutti i dati'}</button>
   </section>
-  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.25 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
+  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.26 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
 }
 
 // I manubri di casa: peso del manico e dischi (servono per i pesi delle sedute a casa)

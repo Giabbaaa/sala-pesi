@@ -628,11 +628,12 @@ export const DEFAULT_PRIORITY = {
   quadricipiti: 'minima', femorali: 'minima', glutei: 'minima', polpacci: 'minima', avambracci: 'minima',
 };
 
-// Obiettivi di serie nella finestra di 7 giorni, per ciclo
-export const TARGETS = {
-  alta:    [11, 13, 16],
-  normale: [8, 10, 11],
-  minima:  [4, 5, 5],
+// Obiettivi di serie nella finestra di 7 giorni (doc di ricerca, rivisti il 1/12): da dove si parte, il minimo
+// sotto cui l'aggiustamento ogni 2 settimane non scende e il tetto. Le minime: pavimento 2 (FLOOR), tetto 6.
+export const VOLUME = {
+  alta:    { start: 14, min: 10, cap: 20 },
+  normale: { start: 10, min: 8, cap: 14 },
+  minima:  { start: 4, min: 4, cap: 6 },
 };
 
 // Priorità per esercizio: 3 alta (sempre), 2 media (a rotazione), 1 bassa (ogni tanto)

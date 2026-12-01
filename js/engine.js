@@ -1,6 +1,6 @@
 // Logica dell'app: composizione dinamica della seduta, progressione dei carichi,
 // calendario consigliato, cicli, stime. Nessun accesso al DOM: testabile in Node.
-import { EX, EXERCISES, MUSCLES, MUSCLE_ORDER, TYPE_RULES, TARGETS, DEFAULT_PRIORITY, DEFAULT_PLAN, START_LOADS, SEED, EQUIP_ORDER, HOME_PLAN, ZONES } from './catalog.js';
+import { EX, EXERCISES, MUSCLES, MUSCLE_ORDER, TYPE_RULES, VOLUME, DEFAULT_PRIORITY, DEFAULT_PLAN, START_LOADS, SEED, EQUIP_ORDER, HOME_PLAN, ZONES } from './catalog.js';
 
 // ---------- Date ----------
 export const pad = n => String(n).padStart(2, '0');
@@ -485,7 +485,7 @@ function dayCtx(state, H, k, T = planTime(state, k)) {
   let relax = Infinity;    // la prima ora dopo T in cui un limite di recupero si allenta (per aggiornare la seduta)
   for (const m of MUSCLE_ORDER) {
     target[m] = targetFor(state, m);
-    base[m] = TARGETS[P[m] || 'normale'][0];
+    base[m] = VOLUME[P[m] || 'normale'].min;
     cap[m] = 10; ahead[m] = 0;
     for (const [d, L] of H.loads) {
       const x = L[m], end = H.at.get(d);   // end: l'inizio di quella seduta
@@ -568,7 +568,7 @@ export function planDay(state, k, { H = null, pair = false, home = false, at = n
   // fino al 120% dell'obiettivo dei 7 giorni (il limite alto della fascia)
   if (kind === 'spinta' || kind === 'tirata') for (const m of GROUPS[kind]) {
     if (!can(m) || (P[m] === 'minima' && !hasCompoundAnchor(st, m))) continue;
-    need[m] = Math.max(need[m], Math.min(ctx.cap[m], 10, ctx.target[m] * 0.6, ctx.target[m] * 1.2 - ctx.win7[m]));
+    need[m] = Math.max(need[m], Math.min(ctx.cap[m], 10, ctx.target[m] * 0.6, Math.min(ctx.target[m] * 1.2, capFor(st, m)) - ctx.win7[m]));
   }
   const useful = MUSCLE_ORDER.reduce((a, m) => a + (main(m) ? need[m] : 0), 0);
   if (useful < 8) return focus(yHard || base.rested.length ? 'il resto ha lavorato da meno di 48 ore' : 'pochi muscoli da recuperare');
@@ -591,7 +591,9 @@ export function calendar(state, today = dayKey(), count = 6, now = Date.now()) {
   const behind = k => {
     if (!alta.length) return false;
     const w = sumLoads(H, addDays(k, -6), addDays(k, -1));
-    return alta.reduce((a, m) => a + Math.max(0, targetFor(state, m) - w[m]), 0) >= alta.reduce((a, m) => a + targetFor(state, m), 0) / 2;
+    // contro il minimo (10), non l'obiettivo: con obiettivi più alti non si deve finire indietro ogni settimana
+    const lo = m => VOLUME.alta.min;
+    return alta.reduce((a, m) => a + Math.max(0, lo(m) - w[m]), 0) >= alta.reduce((a, m) => a + lo(m), 0) / 2;
   };
   const inWin = k => { let n = 0; for (let i = 1; i <= 6; i++) if (H.hard.has(addDays(k, -i))) n++; return n; };
   // con 2 sedute a settimana almeno 3 giorni tra una e l'altra, così ogni muscolo lavora in due momenti distanti
@@ -677,8 +679,85 @@ export function checkpointDue(state) {
 
 export const levelOf = state => Math.min(state.cycle.level, 2);
 
-export function targetFor(state, m) {
-  return TARGETS[state.settings.priority[m] || 'normale'][levelOf(state)];
+// ---------- Obiettivi di serie per muscolo ----------
+// Si parte da VOLUME[priorità].start; ogni 2 settimane (dal 1/12/2026), muscolo per muscolo, l'obiettivo si sposta:
+// +2 se il massimale stimato dell'àncora sale o tiene e il muscolo era pronto a ogni seduta; −2 se il massimale
+// scende 2 sedute di fila o se il muscolo arriva spesso (2 volte) non recuperato. Mai sopra il tetto, mai sotto
+// il minimo. Le minime restano fisse. Il conto si rifà dalle sedute vere (nessun dato in più da salvare):
+// un blocco di 2 settimane conta quando c'è già una seduta dopo la sua fine.
+export const ADJ_FROM = '2026-12-01', ADJ_DAYS = 14;
+const tgtCache = new WeakMap();
+export const capFor = (state, m) => VOLUME[state.settings.priority[m] || 'normale'].cap;
+export function targetFor(state, m) { return targetsOf(state)[m]; }
+export function targetsOf(state) {
+  const real = state.sessions.filter(s => !s.sim);
+  const P = state.settings.priority;
+  const key = real.length + ':' + (real.at(-1)?.id ?? '') + ':' + (real.at(-1)?.items?.reduce((a, i) => a + (i.sets?.length || 0), 0) ?? '') + ':' + JSON.stringify(P) + JSON.stringify(state.settings.plan);
+  const c = tgtCache.get(state.sessions);
+  if (c?.key === key) return c.val;
+  const val = {}, adj = adjustments(state, real);
+  for (const m of MUSCLE_ORDER) {
+    const v = VOLUME[P[m] || 'normale'];
+    val[m] = P[m] === 'minima' ? v.start : Math.max(v.min, Math.min(v.cap, v.start + (adj[m] || 0)));
+  }
+  tgtCache.set(state.sessions, { key, val });
+  return val;
+}
+// L'àncora di un muscolo: tra gli esercizi a priorità 3 quello fatto più spesso (o il primo)
+function anchorOf(state, m, real) {
+  const ids = poolOf(state, m).filter(id => exPrio(state, id) === 3);
+  if (ids.length < 2) return ids[0] || null;
+  const n = id => real.reduce((a, s) => a + (s.items.some(it => it.id === id && workSets(it).length) ? 1 : 0), 0);
+  return [...ids].sort((a, b) => n(b) - n(a))[0];
+}
+// Il muscolo era recuperato all'inizio della seduta s? (stesse regole del recupero in ore)
+function readyAt(m, s, real) {
+  const T = s.start || parseDay(s.date).getTime() + 18 * HOUR;
+  for (const x of real) {
+    if (x === s || x.date > s.date) continue;
+    const t0 = x.start || parseDay(x.date).getTime() + 18 * HOUR;
+    const h = (T - t0) / HOUR;
+    if (h <= 0 || h >= HALF_H) continue;
+    const L = sessionLoad(x)[m];
+    if (!L || L.n <= 0) continue;
+    if (h < REST_H || isVeryHard(L)) return false;
+  }
+  return true;
+}
+function adjustments(state, real) {
+  const adj = {}, P = state.settings.priority, last = real.at(-1)?.date;
+  if (!last) return adj;
+  for (let B = ADJ_FROM; addDays(B, ADJ_DAYS) <= last; B = addDays(B, ADJ_DAYS)) {
+    const E2 = addDays(B, ADJ_DAYS);
+    const block = real.filter(s => s.date >= B && s.date < E2 && counts(s) && !s.deload);
+    for (const m of MUSCLE_ORDER) {
+      if (P[m] === 'minima') continue;
+      const v = VOLUME[P[m] || 'normale'];
+      const mine = block.filter(s => s.items.some(it => (EX[it.id]?.work[m] || 0) >= 1 && workSets(it).length));
+      if (!mine.length) continue;
+      const notReady = mine.filter(s => !readyAt(m, s, real)).length;
+      const a = anchorOf(state, m, real);
+      // massimale stimato dell'àncora, seduta per seduta (prima e dentro il blocco)
+      const seq = a ? real.filter(s => s.date < E2 && !s.deload && !s.home).map(s => ({ date: s.date, e: Math.max(0, ...s.items.filter(it => it.id === a).map(it => bestE1rm(workSets(it)))) })).filter(x => x.e > 0) : [];
+      const before = seq.filter(x => x.date < B), inB = seq.filter(x => x.date >= B);
+      const prevBest = Math.max(0, ...before.map(x => x.e)), bestB = Math.max(0, ...inB.map(x => x.e));
+      const upHold = inB.length > 0 && (!prevBest || bestB >= prevBest * 0.98);
+      let down2 = false;
+      const tail = [...before.slice(-1), ...inB];
+      for (let i = 2; i < tail.length; i++) if (tail[i].date >= B && tail[i].e < tail[i - 1].e * 0.99 && tail[i - 1].e < tail[i - 2].e * 0.99) down2 = true;
+      const cur = Math.max(v.min, Math.min(v.cap, v.start + (adj[m] || 0)));
+      const d = down2 || notReady >= 2 ? -2 : upHold && notReady === 0 ? 2 : 0;
+      adj[m] = Math.max(v.min, Math.min(v.cap, cur + d)) - v.start;
+    }
+  }
+  return adj;
+}
+// Come sono cambiati gli obiettivi (per il Piano): quando arriva il prossimo aggiustamento
+export function nextAdjust(state) {
+  const last = state.sessions.filter(s => !s.sim).at(-1)?.date || dayKey();
+  let B = ADJ_FROM;
+  while (addDays(B, ADJ_DAYS) <= last) B = addDays(B, ADJ_DAYS);
+  return addDays(B, ADJ_DAYS);
 }
 
 // ---------- Progressione carichi (doppia progressione) ----------
@@ -778,15 +857,40 @@ export function kcalRange(state, minutes, { superset = false, hard = false } = {
 }
 
 // warm: minuti di cardio leggero iniziale (8, meno nelle sedute corte)
-export function itemMinutes(items, warm = 8) {
-  let sets = 0;
+export function itemMinutes(items, warm = 8, per = 2.5) {
+  let sets = 0, cardio = 0;
   const groups = groupItems(items);
   for (const g of groups) {
-    if (g.cardio) { sets += (g.items[0].minutes || 0) / 2.5; continue; }
+    if (g.cardio) { cardio += g.items[0].minutes || 0; continue; }
     if (g.items.length > 1) sets += Math.max(...g.items.map(i => i.planSets)) * 1.5;
     else sets += g.items[0].planSets;
   }
-  return Math.round(warm + sets * 2.5);
+  return Math.round(warm + cardio + sets * per);
+}
+// Minuti per serie (recupero e cambi compresi) imparati dalle ultime 6 sedute in palestra: la durata vera, meno
+// il cardio segnato e il riscaldamento previsto, diviso per le serie (una superserie vale 1,5). Così i minuti
+// previsti di una seduta tornano con quelli veri. Senza abbastanza sedute: 2,5.
+const paceCache = new WeakMap();
+export function setMinutes(state) {
+  const real = state.sessions.filter(s => !s.sim && !s.home && counts(s));
+  const key = real.length + ':' + (real.at(-1)?.id ?? '') + ':' + (real.at(-1)?.end ?? '');
+  const c = paceCache.get(state.sessions);
+  if (c?.key === key) return c.val;
+  const xs = [];
+  for (const s of real.slice(-6)) {
+    const work = s.items.filter(it => it.id !== 'cardio' && workSets(it).length);
+    if (!s.start || !s.end || work.reduce((a, it) => a + workSets(it).length, 0) < 8) continue;
+    const units = itemMinutes(work.map(it => ({ ...it, planSets: workSets(it).length })), 0, 1);
+    const cardio = s.items.filter(it => it.id === 'cardio' && it.sets?.length).reduce((a, it) => a + (it.minutes || 0), 0);
+    const tot = (s.end - s.start) / 60000;
+    const v = (tot - cardio - warmMin(tot)) / units;
+    if (units < 3 || tot > 180 || v < 1.5) continue;   // orari non credibili (serie segnate tutte insieme dopo)
+    xs.push(v);
+  }
+  xs.sort((a, b) => a - b);
+  const val = xs.length >= 2 ? Math.max(2, Math.min(5, Math.round(xs[Math.floor((xs.length - 1) / 2)] * 10) / 10)) : 2.5;
+  paceCache.set(state.sessions, { key, val });
+  return val;
 }
 
 // ---------- Durata della seduta ----------
@@ -795,8 +899,17 @@ export function itemMinutes(items, warm = 8) {
 export const DURATIONS = [30, 45, 60, 75, 90];
 export const nearestDuration = m => DURATIONS.reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a);
 export const warmMin = d => d <= 30 ? 3 : d <= 45 ? 5 : 8;
-export const usualMinutes = state => state.settings.sessionMinutes || 60;
-export const planMinutes = (state, c) => itemMinutes(c.items, warmMin(c.duration || usualMinutes(state)));
+// Durata abituale: quella vera delle ultime 6 sedute in palestra (la mediana), arrotondata ai 15 minuti;
+// con meno di 3 sedute quella delle impostazioni
+export function usualMinutes(state) {
+  // il tempo che avevi: quello usato davvero, o quello scelto per la seduta se era di più (una seduta finita prima
+  // perché non c'era altro di utile non accorcia le prossime). Lo scarico non conta.
+  const xs = state.sessions.filter(s => !s.sim && !s.home && !s.deload && counts(s) && s.start && s.end).slice(-6)
+    .map(s => Math.max((s.end - s.start) / 60000, s.duration || 0)).sort((a, b) => a - b);
+  if (xs.length < 3) return state.settings.sessionMinutes || 60;
+  return nearestDuration(xs[Math.floor((xs.length - 1) / 2)]);
+}
+export const planMinutes = (state, c) => itemMinutes(c.items, warmMin(c.duration || usualMinutes(state)), c.home ? 2.5 : setMinutes(state));
 // Durata media delle ultime 6 sedute (quella scelta; le sedute di prima valgono la durata abituale)
 export function avgDuration(state, before = '9999-12-31') {
   const usual = usualMinutes(state);
@@ -914,7 +1027,7 @@ export function compose(state, today = dayKey(), now = Date.now(), duration = nu
     res.want = pairedMinutes(state, res.items, warm, false);
     res.cut = fitTime(state, res.items, plan.ctx, dur + 2, warm, false);
     // il tempo che avanza va al cardio (fino a 30 minuti), come nelle sedute dinamiche
-    const left = dur - itemMinutes(res.items, warm);
+    const left = dur - itemMinutes(res.items, warm, setMinutes(state));
     if (left >= 10) res.items.push({ id: 'cardio', minutes: Math.min(30, Math.floor(left / 5) * 5), planSets: 0, sets: [], skipped: false, ss: null });
   } else res = dynamicSession(state, today, now, dur, plan);
   let reason = reasonFor(state, plan, res.items, { cut: res.cut || 0, dur, seed: res.seed || null });
@@ -922,7 +1035,7 @@ export function compose(state, today = dayKey(), now = Date.now(), duration = nu
     res.items.forEach(it => { if (it.id !== 'cardio') it.planSets = Math.max(1, Math.round(it.planSets / 2)); });
     reason = `Scarico (${4 - state.cycle.deloadLeft} di 3): metà serie, stessi carichi, sforzo facile o giusto`;
   }
-  const minutes = itemMinutes(res.items, warm);
+  const minutes = itemMinutes(res.items, warm, setMinutes(state));
   // relax: da quell'ora un muscolo ha recuperato; se la seduta non è ancora iniziata né toccata, l'app la rifà
   return { date: today, items: res.items, reason, kind: plan.kind, seed: res.seed || null, deload, cycle: cyc.n, minutes, duration: dur, want: res.want || null, cur: 0, view: 'list',
     relax: plan.ctx.relax, fp: itemsPrint(res.items) };
@@ -1005,9 +1118,10 @@ export function zoneDue(state, m, n = 2) {
 const inDueZone = (state, id) => !!zoneDue(state, EX[id]?.muscle)?.ids.includes(id);
 
 function keeper(state, m, exs) {
-  const z = zoneDue(state, m), zi = z && exs.find(x => z.ids.includes(x.id));
-  if (zi) return zi;
   const A = exs.filter(x => exPrio(state, x.id) === 3), C = exs.filter(x => exPrio(state, x.id) < 3);
+  // la zona scoperta passa davanti, ma non nel turno dell'àncora (arriva la volta dopo)
+  const z = zoneDue(state, m), zi = z && exs.find(x => z.ids.includes(x.id));
+  if (zi && !(A.length && anchorTurn(state, m))) return zi;
   if (!A.length || !C.length) return [...exs].sort((a, b) => exPrio(state, b.id) - exPrio(state, a.id))[0];
   const lru = (a, b) => lastUse(state, a.id) - lastUse(state, b.id);
   return anchorTurn(state, m) ? [...A].sort(lru)[0] : [...C].sort(lru)[0];
@@ -1021,11 +1135,11 @@ const restSets = it => it.id === 'cardio' || it.skipped ? 0 : Math.max(0, it.pla
 function pairedMinutes(state, items, warm, pair = true) {
   const t = items.map(i => ({ ...i }));
   if (pair) pairUp(state, t, null, true);
-  return itemMinutes(t.map(i => i.id === 'cardio' ? { ...i, minutes: i.sets?.length ? 0 : i.minutes } : { ...i, planSets: restSets(i) }), warm);
+  return itemMinutes(t.map(i => i.id === 'cardio' ? { ...i, minutes: i.sets?.length ? 0 : i.minutes } : { ...i, planSets: restSets(i) }), warm, setMinutes(state));
 }
 
-// Ordine dei tagli: prima le priorità minime fino al pavimento, poi le normali fino all'obiettivo del ciclo 1,
-// poi le alte (una serie a testa, a turno) fino all'obiettivo del ciclo 1. Se ancora non basta (sedute corte):
+// Ordine dei tagli: prima le priorità minime fino al pavimento, poi le normali fino al loro minimo (8),
+// poi le alte (una serie a testa, a turno) fino al loro minimo (10). Se ancora non basta (sedute corte):
 // le normali a 2 serie, le alte a 3, via le gambe, via le normali senza multiarticolare (addome, deltoide
 // posteriore), le alte a 2, via il resto. La schiena resta anche nelle sedute da 30 minuti.
 const STAGES = [['minima', 'floor'], ['normale', 'base'], ['alta', 'base'], ['normale', 2], ['alta', 3], ['minima', 0], ['normale', 0, 'iso'], ['alta', 2], ['normale', 0], ['alta', 0]];
@@ -1091,7 +1205,7 @@ export function trimPlan(state, cur, left, now = Date.now()) {
   const ts = cur.items.flatMap(it => (it.sets || []).map(x => x.t)).filter(Boolean);
   const spent = ts.length ? (now - Math.min(...ts)) / 60000 + 8 : 0;
   cur.duration = Math.max(15, Math.round(spent + left));
-  cur.minutes = Math.round(spent) + itemMinutes(cur.items.map(i => i.id === 'cardio' ? { ...i, minutes: i.sets?.length ? 0 : i.minutes } : { ...i, planSets: restSets(i) }), warm);
+  cur.minutes = Math.round(spent) + itemMinutes(cur.items.map(i => i.id === 'cardio' ? { ...i, minutes: i.sets?.length ? 0 : i.minutes } : { ...i, planSets: restSets(i) }), warm, setMinutes(state));
   return cut;
 }
 
@@ -1128,7 +1242,9 @@ function dynamicSession(state, today, now, dur, plan) {
     const k = Math.max(1, Math.min(want, cands.length));
     // zona scoperta da 2 sedute (petto alto, capo lungo, brachiale): uno degli esercizi la copre
     const z = zoneDue(state, m);
-    if (z && !cands.slice(0, k).some(id => z.ids.includes(id))) {
+    // con un solo esercizio e il turno dell'àncora, l'àncora resta: la zona arriva la volta dopo (turno del complementare)
+    const anchorKeeps = k === 1 && anchors.includes(cands[0]) && comps.length && anchorTurn(state, m);
+    if (z && !anchorKeeps && !cands.slice(0, k).some(id => z.ids.includes(id))) {
       const zi = cands.filter(id => z.ids.includes(id)).sort((a, b) => lastUse(state, a) - lastUse(state, b))[0];
       if (zi) { cands = cands.filter(id => id !== zi); cands.splice(k - 1, 0, zi); }
     }
@@ -1149,6 +1265,11 @@ function dynamicSession(state, today, now, dur, plan) {
   const warm = warmMin(dur);
   const wantMin = pairedMinutes(state, items, warm);
   const cut = fitTime(state, items, ctx, dur + 2, warm);
+
+  // Il tempo che avanza si riempie con serie utili (doc di ricerca, rivisto il 1/12): ai muscoli pronti, in ordine di
+  // priorità, fino al tetto dei 7 giorni e a 10 serie a seduta per muscolo; solo dopo il cardio.
+  // Non nei giorni focus (recupero) né nello scarico; nei giorni spinta/tirata solo il gruppo del giorno (e le gambe).
+  if (!cut && plan.kind !== 'focus' && !(state.cycle.deloadLeft > 0)) fillTime(state, items, plan, ctx, dur, warm, today, used);
 
   // Superserie alla stessa postazione: bicipiti + tricipiti, laterali + posteriori, petto + posteriori
   pairUp(state, items, today);
@@ -1171,10 +1292,44 @@ function dynamicSession(state, today, now, dur, plan) {
   }
 
   // Il tempo che avanza va al cardio (fino a 30 minuti)
-  const left = dur - itemMinutes(sorted, warm);
+  const left = dur - itemMinutes(sorted, warm, setMinutes(state));
   if (left >= 10) sorted.push({ id: 'cardio', minutes: Math.min(30, Math.floor(left / 5) * 5), planSets: 0, sets: [], skipped: false, ss: null });
 
   return { items: sorted, want: wantMin, cut };
+}
+
+function fillTime(state, items, plan, ctx, dur, warm, today, used) {
+  const P = state.settings.priority, per = setMinutes(state);
+  const allowed = m => plan.kind === 'full' || !GROUPS[plan.kind] || GROUPS[plan.kind].includes(m) || GROUPS.gambe.includes(m);
+  const planned = () => {
+    const acc = Object.fromEntries(MUSCLE_ORDER.map(m => [m, 0]));
+    for (const it of items) if (it.id !== 'cardio' && EX[it.id]) for (const [m, w] of Object.entries(EX[it.id].work)) acc[m] += w * it.planSets;
+    return acc;
+  };
+  for (let guard = 0; guard < 60; guard++) {
+    const left = dur - pairedMinutes(state, items, warm);
+    if (left < per) return;
+    const pl = planned();
+    // pronti: recuperati del tutto (niente limite di recupero) e sotto il tetto anche con una serie in più
+    const room = m => Math.min(10 - pl[m], capFor(state, m) - ctx.win7[m] - pl[m]);
+    const ok = m => allowed(m) && ctx.cap[m] >= 10 && !ctx.half[m] && room(m) >= 1 && poolOf(state, m).length;
+    let pick = null;
+    for (const tier of ['alta', 'normale', 'minima']) {
+      const c = MUSCLE_ORDER.filter(m => (P[m] || 'normale') === tier && ok(m))
+        .sort((a, b) => (ctx.win7[a] + pl[a]) / capFor(state, a) - (ctx.win7[b] + pl[b]) / capFor(state, b));
+      if (c.length) { pick = c[0]; break; }
+    }
+    if (!pick) return;
+    // una serie in più all'esercizio del muscolo con meno serie (max 5); se sono tutti pieni, un esercizio nuovo da 2
+    const mine = items.filter(it => it.id !== 'cardio' && EX[it.id]?.muscle === pick && it.planSets < 5).sort((a, b) => a.planSets - b.planSets);
+    if (mine.length) { mine[0].planSets++; mine[0].filled = (mine[0].filled || 0) + 1; continue; }
+    if (left < 2 * per || room(pick) < 2) return;
+    const id = poolOf(state, pick).filter(x => !used.has(x) && !items.some(it => it.id === x)).sort((a, b) => exPrio(state, b) - exPrio(state, a) || lastUse(state, a) - lastUse(state, b))[0];
+    if (!id) return;
+    used.add(id);
+    const it = makeItem(state, id, 2, today); it.filled = 2;
+    items.push(it);
+  }
 }
 
 // ---------- Fine seduta ----------
@@ -1234,7 +1389,8 @@ function advanceCycle(state, deload, date) {
 // (prima dei tagli), portati al volume del livello successivo, contro la durata scelta in media
 function levelFits(state, n, level) {
   const P = state.settings.priority;
-  const vol = L => MUSCLE_ORDER.reduce((a, m) => a + (P[m] === 'minima' ? 0 : TARGETS[P[m] || 'normale'][L] || 0), 0);
+  // dal 1/12 gli obiettivi non dipendono più dal livello (aggiustamento ogni 2 settimane): il livello resta solo come storia
+  const vol = () => 1;
   if (level > 2 || !vol(level - 1)) return true;
   const ss = state.sessions.filter(s => s.cycle === n && !s.deload && counts(s) && !s.free && s.want && s.duration);
   if (ss.length < 3) return true;
