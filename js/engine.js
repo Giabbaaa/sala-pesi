@@ -616,8 +616,9 @@ export function calendar(state, today = dayKey(), count = 6, now = Date.now()) {
     const p = useful(k);
     if (!p) continue;
     const k1 = addDays(k, 1);
-    // a parità, il giorno preferito; se sei indietro sull'obiettivo no: la seduta in più viene prima dei giorni preferiti
-    if (prefs.length && !pref(k) && pref(k1) && useful(k1) && !behind(k)) continue;
+    // a parità, il giorno preferito. Se sei indietro sull'obiettivo la seduta in più non aspetta, ma non il giorno
+    // subito dopo un allenamento (Giabba 1/12: niente seduta in più il giorno dopo; due di fila solo se preferiti)
+    if (prefs.length && !pref(k) && pref(k1) && useful(k1) && !(behind(k) && !H.hard.has(addDays(k, -1)))) continue;
     if (!H.hard.has(addDays(k, -1)) && pref(k) && pref(k1)) {
       const pp = useful(k, true);
       if (pp) {
