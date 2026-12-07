@@ -438,3 +438,9 @@ button.choice.on { box-shadow: inset 0 0 0 2px var(--accent); }
 button.choice .row { gap: 8px; align-items: flex-start; }
 button.choice .row > span { flex: none; }
 .summary.goal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+
+/* scelta del giorno: tre righe di pulsanti, compatte */
+.pincard { display: flex; flex-direction: column; gap: 8px; }
+.pincard .seg.place { margin-bottom: 0; }
+.seg.place.three { grid-template-columns: 1fr 1fr 1fr; }
+.pincard p { margin: 0; }

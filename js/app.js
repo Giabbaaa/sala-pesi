@@ -322,7 +322,7 @@ function ensureCurrent() {
     return;
   }
   const s = todaySession();
-  state.current = s ? fromSession(s, t) : E.compose(state, t, Date.now(), ui.dur?.date === t ? ui.dur.min : null);
+  state.current = s ? fromSession(s, t) : E.composeDay(state, t, Date.now(), ui.dur?.date === t ? ui.dur.min : null);
   state.current.minutes = E.planMinutes(state, state.current);
   save();
 }
@@ -385,15 +385,14 @@ function dayBody(t, day, c) {
     const nx = E.nextLabel(state, t);
     html += `<section class="card" data-place><h3>Oggi riposo</h3>
       <p class="muted">${nx && nx !== 'oggi' ? `Prossimo allenamento ${esc(nx)}. ` : ''}Il recupero fa crescere il muscolo quanto l’allenamento.</p>
-      <p class="small muted" style="margin-top:12px">Allenamento a casa, con manubri e tappetino:</p>
-      <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button data-act="home-start" data-v="mini">Mini · 20′</button><button data-act="home-start" data-v="full">Completo · 45′</button><button class="ghost" data-act="force">In palestra</button></div>
-      ${(() => { const p = E.planDay(state, t); return `<p class="small muted" style="margin-top:6px">In palestra oggi: ${esc(E.planTitle(p).toLowerCase())}${p.kind === 'focus' ? ', poi cardio' : ''}.</p>`; })()}
+      ${(() => { const p = E.planDay(state, t); return `<p class="small muted" style="margin-top:6px">Se vuoi allenarti, qui sopra: in palestra oggi sarebbe ${esc(E.planTitle(p).toLowerCase())}${p.kind === 'focus' ? ', poi cardio' : ''}.</p>`; })()}
       <p class="small muted" style="margin-top:14px">Hai fatto un esercizio fuori programma, anche a casa?</p>
       <select data-in="free-add" style="margin-top:6px">${addOptions('+ Segna un esercizio')}</select></section>`;
-    return html + nutriCard(t);
+    return html + pinCard(t, null) + nutriCard(t);
   }
   ensureCurrent();
-  return html + dayCard(state.current) + overview(state.current) + nutriCard(t) + backupReminder();
+  const open = !hasLogs(state.current) && !todaySession() && !state.current.free;
+  return html + (open ? pinCard(t, state.current) : '') + dayCard(state.current) + overview(state.current) + nutriCard(t) + backupReminder();
 }
 
 // Giorno passato: quello che è stato fatto (con cestino e modifica), oppure la giornata vuota per segnare qualcosa
@@ -424,15 +423,31 @@ function futureDay(k) {
   const t = today();
   const plan = state.current?.date === t && !hasLogs(state.current) ? state.current : null;
   let f = null; try { f = E.forecast(state, k, plan, t); } catch { f = null; }
-  if (!f) return `<section class="card"><h3>Riposo</h3><p class="muted">Non è tra i giorni consigliati. Il calendario si ricalcola dopo ogni allenamento.</p></section>` + nutriCard(k);
+  if (!f) return pinCard(k, null) + `<section class="card"><h3>Riposo</h3><p class="muted">${E.pinOf(state, k) ? 'Scelto da te.' : 'Non è tra i giorni consigliati. Il calendario si ricalcola dopo ogni allenamento.'}</p></section>` + nutriCard(k);
   const work = f.items.filter(i => i.id !== 'cardio');
-  return `<section class="card"><h3 class="t-bad">Allenamento previsto${f.deload ? ' · scarico' : ''}</h3>
+  return pinCard(k, f) + `<section class="card"><h3 class="t-bad">${f.home === 'mini' ? 'Mini a casa prevista' : 'Allenamento previsto'}${f.home === 'full' ? ' · a casa' : ''}${f.deload ? ' · scarico' : ''}</h3>
     <p class="reason">${esc(f.reason)}</p>
     <div class="summary"><span><b>${f.minutes}</b> min</span><span><b>${work.length}</b> esercizi</span><span><b>${work.reduce((a, i) => a + i.planSets, 0)}</b> serie</span></div>
     ${f.items.map(it => it.id === 'cardio'
       ? `<div class="hist-row"><b><span class="cardio-ico">🚴</span>Cardio extra</b><span class="small muted">${it.minutes} min</span></div>`
       : `<div class="hist-row"><b>${esc(EX[it.id].name)}</b><span class="small muted">${it.planSets} × ${rangeLabel(it.id)} · ${loadLabel(it.id, it.kg)}</span></div>`).join('')}
     <p class="small muted" style="margin-top:10px">È una previsione: l’app la ricalcola in base a quello che farai prima.</p></section>` + nutriCard(k);
+}
+
+// Scelta del giorno (Giabba 7/12): tocco su un giorno in alto, poi qui allenamento / mini / riposo,
+// palestra o casa, spinta / tirata / mista. Senza scelta mostra quello che ha deciso l'app.
+function pinCard(k, plan) {
+  const pin = E.pinOf(state, k);
+  const t = pin ? pin.t : plan ? (plan.home === 'mini' || (!plan.home && plan.duration && plan.duration <= 30) ? 'mini' : 'full') : 'rest';
+  const home = pin ? !!pin.home : !!plan?.home;
+  const kind = plan?.home ? null : plan?.kind;
+  const b = (f, v, on, label) => `<button class="${on ? 'on' : ''}" data-act="pin" data-k="${k}" data-f="${f}" data-v="${v}">${label}</button>`;
+  return `<section class="card pincard">
+    <div class="seg place three">${b('t', 'full', t === 'full', 'Allenamento')}${b('t', 'mini', t === 'mini', 'Mini')}${b('t', 'rest', t === 'rest', 'Riposo')}</div>
+    ${t === 'rest' ? '' : `<div class="seg place">${b('home', '0', !home, 'Palestra')}${b('home', '1', home, 'Casa')}</div>`}
+    ${t === 'rest' || home ? '' : `<div class="seg place three">${b('kind', 'spinta', kind === 'spinta', 'Spinta')}${b('kind', 'tirata', kind === 'tirata', 'Tirata')}${b('kind', 'full', kind === 'full', 'Mista')}</div>`}
+    <p class="small muted">${pin ? `Scelto da te. <button class="link" data-act="pin-clear" data-k="${k}">Lascia decidere all’app</button>` : 'Scelto dall’app: tocca per cambiare. Gli altri giorni si adattano.'}</p>
+  </section>`;
 }
 
 // ---------- Copia su GitHub ----------
@@ -889,7 +904,7 @@ function viewPiano() {
 
   <h2>Ritmo</h2><section class="card stack">
     <div class="row between"><span>Sedute ogni 7 giorni</span><span class="seg">${[2, 3, 4].map(n => `<button class="${E.freqOf(state) === n ? 'on' : ''}" data-act="freq" data-v="${n}">${n}</button>`).join('')}</span></div>
-    <p class="small muted">Una in più se sei indietro, mai tre giorni di fila. Il calendario si ricalcola dopo ogni allenamento.</p>
+    <p class="small muted">Una in più se sei indietro, mai tre giorni di fila. Il calendario si ricalcola dopo ogni allenamento. Per scegliere tu, tocca un giorno in alto in Oggi.</p>
     <p class="small muted">Di solito ti alleni verso le ${(m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`)(E.usualStart(state))}: un muscolo lavorato duro riposa 48 ore, da inizio a inizio seduta.</p>
     <p class="small muted">Giorni preferiti</p>
     <div class="chips week">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button class="${s.days.includes(d) ? 'on' : ''}" data-act="pday" data-v="${d}">${E.DAY_NAMES[d].slice(0, 3)}</button>`).join('')}</div>
@@ -1088,7 +1103,7 @@ function viewImpostazioni() {
         <button class="ghost" data-act="snap" data-k="${x.k}">${ui.confirmSnap === x.k ? 'Conferma' : 'Ripristina'}</button></div>`; }).join('')}` : ''}
     <button class="danger" style="margin-top:14px" data-act="reset">${ui.confirmReset ? 'Tocca di nuovo per cancellare tutto' : 'Cancella tutti i dati'}</button>
   </section>
-  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.28 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
+  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.29 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
 }
 
 // I manubri di casa: peso del manico e dischi (servono per i pesi delle sedute a casa)
@@ -1329,12 +1344,35 @@ document.addEventListener('click', ev => {
     case 'cycle-ok': state.cycleBanner = null; return rerender();
     case 'notice-ok': state.notice = null; return rerender();
     case 'home-start': {
+      const p0 = E.pinOf(state, today()); if (p0) E.setPin(state, today(), { ...p0, t: el.dataset.v === 'mini' ? 'mini' : 'full', home: true });
       const h = E.composeHome(state, today(), Date.now(), el.dataset.v);
       if (!h.items.length) { toast('Oggi non c’è niente da recuperare: riposo'); return; }
       return placeSwap(() => { state.current = h; state.current.minutes = E.planMinutes(state, h); save(); toTop(); });
     }
+    case 'pin': case 'pin-clear': {
+      const k = el.dataset.k, t = today(), f = el.dataset.f, v = el.dataset.v;
+      if (a === 'pin-clear') E.setPin(state, k, null);
+      else {
+        const old = E.pinOf(state, k), cur = k === t ? state.current : null;
+        const base = old || (cur && !hasLogs(cur) ? { t: cur.home === 'mini' ? 'mini' : 'full', home: !!cur.home, kind: null }
+          : E.recommendedDays(state, t, 12).includes(k) ? { t: 'full', home: false, kind: null } : { t: 'rest' });
+        let pin = { ...base };
+        if (f === 't') pin = v === 'rest' ? { t: 'rest' } : { t: v, home: base.t === 'rest' ? false : !!base.home, kind: base.kind || null };
+        if (f === 'home') pin.home = v === '1';
+        if (f === 'kind') pin.kind = v;
+        E.setPin(state, k, pin);
+      }
+      if (k === t && !(state.current && hasLogs(state.current)) && !todaySession()) {
+        delete state.skipDay;
+        const p = E.pinOf(state, t);
+        if (p?.t === 'rest' || (!p && E.recommendedDays(state, t)[0] !== t)) state.current = null;
+        else { state.current = E.composeDay(state, t, Date.now()); state.current.forced = true; state.current.minutes = E.planMinutes(state, state.current); }
+      }
+      ui.stripX = null; save(); return render();
+    }
     case 'force': case 'go-gym': return placeSwap(() => {   // in palestra: dal giorno di riposo o da una seduta a casa
       const t = today(); delete state.skipDay;
+      const p0 = E.pinOf(state, t); if (p0) E.setPin(state, t, p0.t === 'rest' ? null : { ...p0, home: false });
       state.current = E.compose(state, t, Date.now(), ui.dur?.date === t ? ui.dur.min : null);
       state.current.forced = a === 'force' || E.recommendedDays(state, t)[0] !== t;
       state.current.minutes = E.planMinutes(state, state.current); save();

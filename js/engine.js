@@ -25,7 +25,7 @@ export const round10 = x => Math.round(x / 10) * 10;
 // - ogni cambio di formato alza SCHEMA e aggiunge un passo in MIGRATIONS, che trasforma senza cancellare;
 // - gli id degli esercizi non si cancellano né si rinominano: un esercizio tolto diventa hidden: true;
 // - prima di ogni migrazione l'app salva una copia dei dati com'erano (vedi app.js, snapshot).
-export const SCHEMA = 8;
+export const SCHEMA = 9;
 
 export function initialState() {
   return {
@@ -49,6 +49,7 @@ export function initialState() {
     cycle: { n: 1, level: 0, startCount: 0, length: 16, deloadLeft: 0, goal: 'Chest press da 55 a 60 kg × 10 · peso medio −3 kg', history: [] },
     body: { weights: [], waist: [] },
     nutrition: { kcal: 1850, protein: 170, fat: 60, last: '', lastAdj: null, proteinBaseWeight: null },
+    pins: {},              // giorni scelti da Giabba nel calendario: { 'aaaa-mm-gg': { t: 'full'|'mini'|'rest', home, kind } }
     meals: { pick: {} },   // menu del giorno: i pasti scelti da Giabba, per giorno ({ colazione, pranzo, dish, merenda, cena })
   };
 }
@@ -92,6 +93,10 @@ const MIGRATIONS = {
       n.kcal = n.lastAdj ? Math.max(1700, (n.kcal || 2150) - 300) : 1850;
       if (!n.proteinBaseWeight && (n.protein == null || n.protein === 160)) n.protein = 170;
     }
+    return s;
+  },
+  8: s => {   // 8 → 9: giorni scelti a mano nel calendario (nuovo, vuoto)
+    s.pins = s.pins || {};
     return s;
   },
   7: s => {   // 7 → 8: "Elimina" non insegna più (Giabba 25/11): via i punti negativi dati dalle eliminazioni.
@@ -513,7 +518,8 @@ function needOf(state, ctx, m) {
 
 // Il piano del giorno k, muscolo per muscolo: tipo di seduta e serie per muscolo (need).
 // pair: domani è prevista un'altra seduta (coppia di giorni) → oggi un gruppo, domani l'altro.
-export function planDay(state, k, { H = null, pair = false, home = false, at = null } = {}) {
+// want: tipo scelto da Giabba per quel giorno ('spinta', 'tirata', 'full'); il recupero resta, il resto lo decide lui.
+export function planDay(state, k, { H = null, pair = false, home = false, at = null, want = null } = {}) {
   H = H || recent(state, k);
   const st = home ? homeState(state) : state, P = state.settings.priority;
   const ctx = dayCtx(state, H, k, at ?? planTime(state, k));
@@ -546,9 +552,12 @@ export function planDay(state, k, { H = null, pair = false, home = false, at = n
     return { ...base, kind: 'focus', need: f, minEx, units: pick, why };
   };
 
-  if (third) return focus('terzo giorno di fila');
+  if (third && !want) return focus('terzo giorno di fila');
   let kind = 'full', group = null;
-  if (pair && !yHard) {
+  if (want === 'spinta' || want === 'tirata') {
+    for (const m of GROUPS[want === 'spinta' ? 'tirata' : 'spinta']) need[m] = 0;
+    kind = want;
+  } else if (pair && !yHard && !want) {
     // due giorni di fila: oggi il gruppo pronto con più arretrato pesato, domani l'altro (che oggi riposa).
     // Gambe e addome dove c'è tempo: le gambe oggi, l'addome domani.
     const score = g => GROUPS[g].reduce((a, m) => a + need[m] * (WEIGHT[P[m]] || 2), 0);
@@ -560,7 +569,7 @@ export function planDay(state, k, { H = null, pair = false, home = false, at = n
   const main = m => P[m] !== 'minima' && need[m] >= 1;
   const sum = g => GROUPS[g].reduce((a, m) => a + (main(m) ? need[m] : 0), 0);
   // un gruppo riposa (lavorato ieri, oppure già a posto): oggi è una seduta a metà sull'altro
-  if (!group) {
+  if (!group && !want) {
     if (sum('spinta') < 3 && sum('tirata') >= 3) kind = 'tirata';
     else if (sum('tirata') < 3 && sum('spinta') >= 3) kind = 'spinta';
   }
@@ -571,8 +580,8 @@ export function planDay(state, k, { H = null, pair = false, home = false, at = n
     need[m] = Math.max(need[m], Math.min(ctx.cap[m], 10, ctx.target[m] * 0.6, Math.min(ctx.target[m] * 1.2, capFor(st, m)) - ctx.win7[m]));
   }
   const useful = MUSCLE_ORDER.reduce((a, m) => a + (main(m) ? need[m] : 0), 0);
-  if (useful < 8) return focus(yHard || base.rested.length ? 'il resto ha lavorato da meno di 48 ore' : 'pochi muscoli da recuperare');
-  return { ...base, kind, group, need };
+  if (useful < (want ? 2 : 8)) return focus(yHard || base.rested.length ? 'il resto ha lavorato da meno di 48 ore' : 'pochi muscoli da recuperare');
+  return { ...base, kind, group, need, want };
 }
 
 // ---------- Calendario consigliato ----------
@@ -583,8 +592,22 @@ export function planDay(state, k, { H = null, pair = false, home = false, at = n
 // I giorni scelti in Piano → Ritmo valgono a parità: si aspetta al massimo un giorno per arrivare a uno di quelli,
 // e due giorni preferiti di fila diventano spinta e tirata. Da soli non creano mai sedute. Due giorni di fila non
 // previsti (seduta in più) vanno bene lo stesso: il secondo prende i muscoli che il primo ha lasciato riposare.
+// Giorni scelti a mano (tocco su un giorno del calendario, 7/12): allenamento, mini o riposo, in palestra o a casa,
+// spinta / tirata / mista. Valgono sempre; gli altri giorni il calendario li sceglie intorno, senza sedute automatiche
+// il giorno prima o dopo una seduta scelta.
+export const pinOf = (state, k) => state.pins?.[k] || null;
+const pinHard = p => !!p && p.t !== 'rest' && !(p.home && p.t === 'mini');
+export function setPin(state, k, pin) {
+  state.pins = state.pins || {};
+  if (pin) state.pins[k] = pin; else delete state.pins[k];
+  const old = addDays(dayKey(), -2);
+  for (const d of Object.keys(state.pins)) if (d < old) delete state.pins[d];
+}
 export function calendar(state, today = dayKey(), count = 6, now = Date.now()) {
   const H = recent(state, today), prefs = state.settings.days || [], freq = freqOf(state);
+  const pins = state.pins || {};
+  const pinned = new Set(Object.keys(pins).filter(d => d >= today && pinHard(pins[d])));
+  const hardAt = d => H.hard.has(d) || pinned.has(d);
   const pref = k => prefs.includes(weekday(k));
   const alta = MUSCLE_ORDER.filter(m => state.settings.priority[m] === 'alta');
   // indietro: alle priorità alte manca più di metà dell'obiettivo negli ultimi 7 giorni
@@ -595,31 +618,40 @@ export function calendar(state, today = dayKey(), count = 6, now = Date.now()) {
     // almeno un muscolo ad alta priorità sotto il suo obiettivo (quello aggiustato) negli ultimi 7 giorni
     return alta.some(m => w[m] < targetFor(state, m) - 0.5);
   };
-  const inWin = k => { let n = 0; for (let i = 1; i <= 6; i++) if (H.hard.has(addDays(k, -i))) n++; return n; };
+  // sedute nella finestra di 7 giorni più piena che contiene k (comprese quelle scelte più avanti)
+  const inWin = k => { let best = 0; for (let a = -6; a <= 0; a++) { let n = 0; for (let i = a; i <= a + 6; i++) if (i && hardAt(addDays(k, i))) n++; best = Math.max(best, n); } return best; };
   // con 2 sedute a settimana almeno 3 giorni tra una e l'altra, così ogni muscolo lavora in due momenti distanti
   const gapOk = k => freq > 2 || ![1, 2].some(i => H.hard.has(addDays(k, -i)));
-  const allowed = k => !(H.hard.has(addDays(k, -1)) && H.hard.has(addDays(k, -2))) && gapOk(k) && inWin(k) < freq + (behind(k) ? 1 : 0);
+  const allowed = k => !pins[k] && !pinned.has(addDays(k, -1)) && !pinned.has(addDays(k, 1))
+    && !(H.hard.has(addDays(k, -1)) && H.hard.has(addDays(k, -2))) && gapOk(k) && inWin(k) < freq + (behind(k) ? 1 : 0);
   const useful = (k, pair = false) => {
     if (!allowed(k)) return null;
     const p = planDay(state, k, { H, pair, at: planTime(state, k, now) });
     return RESTING.includes(p.kind) ? null : p;
   };
-  const add = (k, p) => {
+  const add = (k, p, scale = 1, hard = true) => {
     const L = {};
-    for (const m of MUSCLE_ORDER) if (p.need[m] >= 1) { const n = Math.max(2, Math.round(p.need[m])); L[m] = { n, lim: true, nl: Math.ceil(n / 3) }; }
-    H.loads.set(k, L); H.hard.add(k); H.at.set(k, planTime(state, k, now));
+    for (const m of MUSCLE_ORDER) if (p.need[m] * scale >= 1) { const n = Math.max(2, Math.round(p.need[m] * scale)); L[m] = { n, lim: true, nl: Math.ceil(n / 3) }; }
+    H.loads.set(k, L); if (hard) H.hard.add(k); H.at.set(k, planTime(state, k, now));
   };
   const drop = k => { H.loads.delete(k); H.hard.delete(k); H.at.delete(k); };
   const days = [], pair = new Set(), plans = {};
   let k = H.any.has(today) ? addDays(today, 1) : today;
   for (let i = 0; i < 90 && days.length < count; i++, k = addDays(k, 1)) {
+    const pin = pins[k];
+    if (pin) {
+      if (pin.t === 'rest') continue;
+      const pp = planDay(state, k, { H, home: !!pin.home, want: pin.home ? null : pin.kind, at: planTime(state, k, now) });
+      add(k, pp, pin.t === 'mini' ? 0.4 : 1, pinHard(pin)); days.push(k); plans[k] = pp;
+      continue;
+    }
     const p = useful(k);
     if (!p) continue;
     const k1 = addDays(k, 1);
     // a parità, il giorno preferito. Se sei indietro sull'obiettivo la seduta in più non aspetta, ma non il giorno
     // subito dopo un allenamento (Giabba 1/12: niente seduta in più il giorno dopo; due di fila solo se preferiti)
     if (prefs.length && !pref(k) && pref(k1) && useful(k1) && !(behind(k) && !H.hard.has(addDays(k, -1)))) continue;
-    if (!H.hard.has(addDays(k, -1)) && pref(k) && pref(k1)) {
+    if (!H.hard.has(addDays(k, -1)) && pref(k) && pref(k1) && !pins[k1]) {
       const pp = useful(k, true);
       if (pp) {
         add(k, pp);
@@ -1017,14 +1049,15 @@ export function compose(state, today = dayKey(), now = Date.now(), duration = nu
   const cyc = cycleInfo(state);
   const deload = state.cycle.deloadLeft > 0;
   const nonDeload = state.sessions.filter(s => !s.deload && counts(s)).length;
-  const dur = duration || usualMinutes(state);
+  const pin = pinOf(state, today), want = pin && !pin.home && pin.t !== 'rest' ? pin.kind || null : null;
+  const dur = duration || (pin?.t === 'mini' && !pin.home ? 30 : usualMinutes(state));
   const warm = warmMin(dur);
   // coppia di giorni prevista dal calendario (oggi e domani): oggi un gruppo, domani l'altro
   const cal = calendar(state, today, 2, now);
-  const plan = planDay(state, today, { pair: cal.days[0] === today && cal.pair.has(today), at: sessionTime(state, today, now) });
+  const plan = planDay(state, today, { pair: cal.days[0] === today && cal.pair.has(today), at: sessionTime(state, today, now), want });
   let res;
   if (plan.kind === 'cardio') res = cardioDay(dur);
-  else if (nonDeload < 4 && plan.kind !== 'focus') {
+  else if (nonDeload < 4 && plan.kind !== 'focus' && !want) {
     res = seedSession(state, today, plan);
     res.want = pairedMinutes(state, res.items, warm, false);
     res.cut = fitTime(state, res.items, plan.ctx, dur + 2, warm, false);
@@ -1041,6 +1074,13 @@ export function compose(state, today = dayKey(), now = Date.now(), duration = nu
   // relax: da quell'ora un muscolo ha recuperato; se la seduta non è ancora iniziata né toccata, l'app la rifà
   return { date: today, items: res.items, reason, kind: plan.kind, seed: res.seed || null, deload, cycle: cyc.n, minutes, duration: dur, want: res.want || null, cur: 0, view: 'list',
     relax: plan.ctx.relax, fp: itemsPrint(res.items) };
+}
+
+// La seduta del giorno k secondo la scelta fatta nel calendario: a casa (mini o completa) o in palestra
+export function composeDay(state, k, now = Date.now(), duration = null, ahead = true) {
+  const pin = pinOf(state, k);
+  if (pin?.home && pin.t !== 'rest') return composeHome(state, k, now, pin.t === 'mini' ? 'mini' : 'full', ahead);
+  return compose(state, k, now, duration);
 }
 
 // L'impronta degli esercizi di una seduta (per sapere se è stata cambiata a mano)
@@ -1074,6 +1114,7 @@ function reasonFor(state, plan, items, { cut = 0, dur = 60, seed = null } = {}) 
     const sk = m === 'schiena' ? 'saltata' : /i$/.test(MUSCLES[m || 'petto'].name) ? 'saltati' : 'saltato';
     why = plan.third || miss < 2 ? plan.why : `${plan.units.length > 1 ? MUSCLES[m].name.toLowerCase() + ' ' : ''}${sk} nelle ultime ${miss} sedute`;
   } else if (plan.kind === 'cardio') why = plan.why;
+  else if (plan.want && plan.want !== 'full') why = 'scelta da te';
   else if (plan.group) why = `domani ${plan.group === 'spinta' ? 'tirata' : 'spinta'}`;
   else if (plan.kind === 'spinta' || plan.kind === 'tirata') {
     const other = plan.kind === 'spinta' ? 'tirata' : 'spinta';
@@ -1530,12 +1571,12 @@ export function forecast(state, day, todayPlan = null, today = dayKey()) {
   const sim = { ...state, sessions: [...state.sessions], cycle: { ...state.cycle } };
   const at = k => parseDay(k).getTime() + usualStart(state) * 60000;
   for (const k of rec) {
-    const plan = k === today && todayPlan ? todayPlan : compose(sim, k, at(k));
+    const plan = k === today && todayPlan ? todayPlan : composeDay(sim, k, at(k), null, false);
     if (k === day) return plan;
     const items = plan.items.map(it => ({ id: it.id, ss: it.ss, planSets: it.planSets, minutes: it.minutes,
       sets: it.id === 'cardio' ? [{ kg: 0, reps: it.minutes, eff: 'giusto' }] : Array.from({ length: it.planSets }, () => ({ kg: it.kg || 0, reps: it.reps, eff: 'giusto' })) }));
     sim.sessions.push({ id: -at(k), date: k, start: at(k), end: at(k) + plan.minutes * 60000, items, seed: plan.seed, deload: plan.deload, frac: 1, duration: plan.duration,
-      kind: plan.kind, sim: true, mini: plan.items.filter(i => i.id !== 'cardio').reduce((a, i) => a + i.planSets, 0) < MINI_SETS });
+      kind: plan.kind, home: plan.home || null, sim: true, mini: plan.home === 'mini' || plan.items.filter(i => i.id !== 'cardio').reduce((a, i) => a + i.planSets, 0) < MINI_SETS });
   }
   return null;
 }
@@ -1673,7 +1714,7 @@ export function homeItem(state, id, sets, today) {
 
 // kind 'mini': 15–20 minuti sui muscoli più indietro nei 7 giorni, che non hanno lavorato nelle ultime 36 ore
 // e che non lavoreranno in palestra domani. kind 'full': una seduta completa al posto della palestra (45').
-export function composeHome(state, today = dayKey(), now = Date.now(), kind = 'mini') {
+export function composeHome(state, today = dayKey(), now = Date.now(), kind = 'mini', ahead = true) {
   const hs = homeState(state);
   if (kind === 'full') {
     const plan = planDay(state, today, { home: true, at: sessionTime(state, today, now) });
@@ -1685,7 +1726,7 @@ export function composeHome(state, today = dayKey(), now = Date.now(), kind = 'm
   const ctx = windowCtx(state, today);
   // muscoli della prossima seduta in palestra, se è domani
   const tomorrow = addDays(today, 1), busy = new Set();
-  if (recommendedDays(state, today).includes(tomorrow)) {
+  if (ahead && recommendedDays(state, today).includes(tomorrow)) {
     let f = null; try { f = forecast(state, tomorrow, null, today); } catch { f = null; }
     for (const it of f?.items || []) for (const [m, w] of Object.entries(EX[it.id]?.work || {})) if (w >= 1) busy.add(m);
   }
