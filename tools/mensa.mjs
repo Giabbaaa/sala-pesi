@@ -111,6 +111,8 @@ function estimate(ing) {
 
 const menu = await get(MENU);
 const cards = [...menu.matchAll(/<h3[^>]*><a href='([^']*pr-(\d+))'>([^<]*)<\/a><\/h3>\s*<div class="defTxt thumbPrezzo">([^<]*)</g)];
+// settimana senza menu (il sito lo dice: "Non sono presenti prodotti"): niente da aggiornare, non è un errore
+if (!cards.length && /Non sono presenti prodotti/i.test(menu)) { console.log('Questa settimana il sito non ha piatti: mensa.json resta com’è'); process.exit(0); }
 if (!cards.length) {
   // per capire cosa è cambiato: i titoli e i link ai piatti che la pagina contiene
   console.log('lunghezza pagina', menu.length);
