@@ -111,7 +111,13 @@ function estimate(ing) {
 
 const menu = await get(MENU);
 const cards = [...menu.matchAll(/<h3[^>]*><a href='([^']*pr-(\d+))'>([^<]*)<\/a><\/h3>\s*<div class="defTxt thumbPrezzo">([^<]*)</g)];
-if (!cards.length) throw new Error('menu senza piatti: forse il sito è cambiato');
+if (!cards.length) {
+  // per capire cosa è cambiato: i titoli e i link ai piatti che la pagina contiene
+  console.log('lunghezza pagina', menu.length);
+  console.log([...menu.matchAll(/<h[1-4][^>]*>[\s\S]{0,200}?<\/h[1-4]>/g)].slice(0, 12).map(m => m[0].replace(/\s+/g, ' ')).join('\n'));
+  console.log([...new Set([...menu.matchAll(/href=["']([^"']*pr-\d+[^"']*)["']/g)].map(m => m[1]))].slice(0, 5).join('\n'));
+  throw new Error('menu senza piatti: forse il sito è cambiato');
+}
 const dishes = [];
 for (const [, href, id, name, price] of cards) {
   const d = parseDish(await get(BASE + href));
