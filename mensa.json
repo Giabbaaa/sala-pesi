@@ -2,104 +2,52 @@
  "source": "https://www.nutreetionlab.com/it/piatti/ca-326",
  "dishes": [
   {
-   "id": 2665,
-   "name": "Zuppa rustica di Legumi e Cereali",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/zuppa-rustica-di-legumi-e-cereali/pr-2665",
-   "desc": "",
-   "portion": 450,
-   "kcal": 610,
-   "p": 25,
-   "c": 120,
-   "f": 4,
-   "unknown": [
-    "Fave"
-   ],
-   "ok": true,
-   "ing": [
-    {
-     "name": "FARRO",
-     "g": 50
-    },
-    {
-     "name": "ORZO",
-     "g": 85
-    },
-    {
-     "name": "Lenticchie",
-     "g": 40
-    },
-    {
-     "name": "Ceci",
-     "g": 30
-    },
-    {
-     "name": "Fagioli",
-     "g": 40
-    },
-    {
-     "name": "BRODO VEGETALE",
-     "g": 100
-    },
-    {
-     "name": "SEDANO",
-     "g": 10
-    },
-    {
-     "name": "Carote",
-     "g": 10
-    },
-    {
-     "name": "Cipolla",
-     "g": 10
-    },
-    {
-     "name": "Fave",
-     "g": 10
-    }
-   ]
-  },
-  {
-   "id": 2553,
-   "name": "Triangolini Curry e Mango",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/triangolini-curry-e-mango/pr-2553",
-   "desc": "Letto di riso basmati e spinaci con triangolini vegani cotti in forno e SALSA AL CURRY E MANGO.",
+   "id": 2413,
+   "name": "Un Tuffo in Liguria",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/fusilli-al-pesto-e-mazzancolle/pr-2413",
+   "desc": "Gustosi FUSILLI mantecati con PESTO ALLA GENOVESE (senza aglio), accompagnati da MAZZANCOLLE, fagiolini, patate al vapore e pomodori secchi.",
    "portion": 350,
-   "kcal": 330,
-   "p": 11,
-   "c": 64,
-   "f": 3,
-   "unknown": [
-    "Triangolini vegani"
-   ],
+   "kcal": 660,
+   "p": 29,
+   "c": 85,
+   "f": 23,
+   "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "Triangolini vegani",
-     "g": 120
-    },
-    {
-     "name": "Spinaci",
+     "name": "FUSILLI",
      "g": 100
     },
     {
-     "name": "Riso basmati",
+     "name": "MAZZANCOLLE",
      "g": 70
     },
     {
-     "name": "SALSA AL CURRY E MANGO",
-     "g": 20
+     "name": "Fagiolini",
+     "g": 50
+    },
+    {
+     "name": "Patate al vapore",
+     "g": 35
+    },
+    {
+     "name": "PESTO ALLA GENOVESE",
+     "g": 30
+    },
+    {
+     "name": "PINOLI GRANA PADANO Basilico Olio Evo Pomodori secchi",
+     "g": 10
     }
    ]
   },
   {
-   "id": 2438,
-   "name": "Treccia Emilia",
+   "id": 2439,
+   "name": "Tortelli di Zucca",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/treccia-emiliana/pr-2438",
-   "desc": "Fragrante TRECCIA RUSTICA farcita con mortadella, STRACCIATELLA, granella di PISTACCHIO.",
-   "portion": 325,
+   "url": "https://www.nutreetionlab.com/it/piatti/tortelli-di-zucca/pr-2439",
+   "desc": "Tortelli di zucca",
+   "portion": 0,
    "kcal": 0,
    "p": 0,
    "c": 0,
@@ -109,256 +57,170 @@
    "ing": []
   },
   {
-   "id": 2663,
-   "name": "Tacchino con Patate e Zucca",
+   "id": 2619,
+   "name": "Schiacciata Romana",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/tacchino-con-patate-e-zucca/pr-2663",
-   "desc": "Straccetti di tacchino cotti a bassa temperatura accompagnati da patate e zucca al forno.",
-   "portion": 350,
-   "kcal": 350,
-   "p": 43,
-   "c": 40,
-   "f": 2,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Tacchino",
-     "g": 160
-    },
-    {
-     "name": "Patate al forno",
-     "g": 200
-    },
-    {
-     "name": "Zucca al forno",
-     "g": 100
-    }
-   ]
-  },
-  {
-   "id": 2537,
-   "name": "Rollè di Pollo con Verdure",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/rolle-di-pollo-con-verdure/pr-2537",
-   "desc": "",
-   "portion": 350,
-   "kcal": 400,
-   "p": 56,
-   "c": 16,
-   "f": 11,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Fagottino di pollo ripieno",
-     "g": 220
-    },
-    {
-     "name": "Speck PROVOLONE PANGRATTATO Salsa pollo",
-     "g": 20
-    },
-    {
-     "name": "Fondo bruno Scalogno BURRO Zucchine",
-     "g": 40
-    },
-    {
-     "name": "Melanzane",
-     "g": 40
-    },
-    {
-     "name": "Carote",
-     "g": 50
-    },
-    {
-     "name": "Peperoni",
-     "g": 40
-    }
-   ]
-  },
-  {
-   "id": 2664,
-   "name": "Risotto ai 4 Formaggi",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/risotto-ai-4-formaggi/pr-2664",
-   "desc": "Classico RISOTTO ai 4 FORMAGGI con PARMIGIANO, FONTINA, PECORINO e GORGONZOLA.",
-   "portion": 400,
-   "kcal": 580,
-   "p": 24,
-   "c": 79,
-   "f": 19,
-   "unknown": [
-    "FONTINA"
-   ],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Riso carnaroli",
-     "g": 100
-    },
-    {
-     "name": "Brodo vegetale (carote, cipolla, SEDANO)",
-     "g": 10
-    },
-    {
-     "name": "FONTINA",
-     "g": 20
-    },
-    {
-     "name": "GORGONZOLA",
-     "g": 20
-    },
-    {
-     "name": "PARMIGIANO",
-     "g": 20
-    },
-    {
-     "name": "PECORINO",
-     "g": 20
-    }
-   ]
-  },
-  {
-   "id": 2441,
-   "name": "Mezzi Rigatoni del Trabucco",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/pasta-con-orata-e-pomodori-secchi/pr-2441",
-   "desc": "Ragu' di ORATA, pomodori secchi su TORTIGLIONI mantecati con NOCI, menta e timo.",
-   "portion": 350,
+   "url": "https://www.nutreetionlab.com/it/piatti/schiacciata-romana/pr-2619",
+   "desc": "SCHIACCIATA Romana farcita con insalata misticanza, ASIAGO, hummus di ceci e pomodori secchi.",
+   "portion": 300,
    "kcal": 300,
-   "p": 19,
-   "c": 14,
-   "f": 20,
+   "p": 13,
+   "c": 31,
+   "f": 16,
    "unknown": [
-    "TORTIGLIONI",
-    "Timo"
-   ],
-   "ok": true,
-   "ing": [
-    {
-     "name": "TORTIGLIONI",
-     "g": 100
-    },
-    {
-     "name": "ORATA",
-     "g": 70
-    },
-    {
-     "name": "Pomodori secchi",
-     "g": 20
-    },
-    {
-     "name": "NOCI",
-     "g": 15
-    },
-    {
-     "name": "Olio Evo 5 ml Menta",
-     "g": 3
-    },
-    {
-     "name": "Timo",
-     "g": 0.3
-    }
-   ]
-  },
-  {
-   "id": 2662,
-   "name": "Merluzzo Arcobaleno",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/merluzzo-arcobaleno/pr-2662",
-   "desc": "Un fragrante filetto di MERLUZZO adagiato su riso venere e zucchine al forno. Il tutto rifinito da una scia di crema di peperoni.",
-   "portion": 350,
-   "kcal": 830,
-   "p": 41,
-   "c": 157,
-   "f": 6,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Riso venere",
-     "g": 200
-    },
-    {
-     "name": "MERLUZZO",
-     "g": 130
-    },
-    {
-     "name": "Zucchine al forno",
-     "g": 100
-    },
-    {
-     "name": "Crema di peperoni",
-     "g": 25
-    }
-   ]
-  },
-  {
-   "id": 2286,
-   "name": "Insalata di Acciughe",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/insalata-di-acciughe/pr-2286",
-   "desc": "Insalata misticanza accompagnata da uova sode, acciughe sott'olio, crostini al sesamo e granella di mandorle tostate. PORZIONE (GRAMMATURA ALIMENTI CRUDI) : Uova 2 pz. ; Misticanza 40 g ; Acciughe 15 g ; Crostini al sesamo 15 g ; Mandorle tostate 10 g ; Acqua q.b. ; Allergeni : Uova e derivati. Pesce e derivati. Glutine. Sesamo e derivati. Frutta a guscio e derivati.Può contenere lattosio, uova, pesce, crostacei, soia frutta a guscio, traccie di sedano, semi di sesamo. DICHIARAZIONE NUTRIZIONALE Valori medi per : 100 g Porzione da g %* Energia kJ kcal ( kJ kcal) - %; Grassi g ( g) - %; Di cui acidi grassi saturi g ( g) - %; Carboidrati g ( g) - %; Di cui zuccheri g ( g) - %; Fibre g ( g) - %; Proteine g ( g) - %; Sale g ( g) - %; *Assunzioni di riferimento di un adulto medio (8400 kJ / 2000 kcal)PREPARAZIONE : Rimuovi la pellicola prima di consumare.Conservare in frigorifero tra +2°C e +6°C.Dopo l'apertura consumare entro 24 h.",
-   "portion": 0,
-   "kcal": 160,
-   "p": 8,
-   "c": 16,
-   "f": 8,
-   "unknown": [
+    "SCHIACCIATA",
+    "ASIAGO",
     "Misticanza"
    ],
    "ok": true,
    "ing": [
     {
+     "name": "SCHIACCIATA",
+     "g": 100
+    },
+    {
+     "name": "Hummus di ceci",
+     "g": 100
+    },
+    {
+     "name": "ASIAGO",
+     "g": 50
+    },
+    {
      "name": "Misticanza",
-     "g": 40
+     "g": 30
     },
     {
-     "name": "Acciughe",
-     "g": 15
-    },
-    {
-     "name": "Crostini al sesamo",
-     "g": 15
-    },
-    {
-     "name": "Mandorle tostate",
-     "g": 10
+     "name": "Pomodori secchi",
+     "g": 20
     }
    ]
   },
   {
-   "id": 2428,
-   "name": "Gramigna alla Salsiccia",
+   "id": 1229,
+   "name": "Polpette e Broccoli",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/gramigna-panna-e-salsiccia/pr-2428",
-   "desc": "GRAMIGNA mantecata con salsiccia, salsa al pomodoro, PANNA E PARMIGIANO.",
-   "portion": 350,
-   "kcal": 310,
-   "p": 12,
-   "c": 9,
-   "f": 24,
-   "unknown": [
-    "GRAMIGNA"
-   ],
+   "url": "https://www.nutreetionlab.com/it/piatti/polpette-e-broccoli/pr-1229",
+   "desc": "",
+   "portion": 0,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "unknown": [],
+   "ok": false,
+   "ing": []
+  },
+  {
+   "id": 2281,
+   "name": "Gamberoni al Curry",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/gamberoni-al-curry/pr-2281",
+   "desc": "Gamberoni al forno",
+   "portion": 420,
+   "kcal": 480,
+   "p": 32,
+   "c": 65,
+   "f": 11,
+   "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "GRAMIGNA",
+     "name": "Gamberoni",
+     "g": 130
+    },
+    {
+     "name": "Riso basmati",
+     "g": 80
+    },
+    {
+     "name": "Nocciole intere",
+     "g": 15
+    },
+    {
+     "name": "Sale",
+     "g": 2
+    },
+    {
+     "name": "Curry",
+     "g": 1
+    }
+   ]
+  },
+  {
+   "id": 2667,
+   "name": "Caserecce Friarielli e Speck",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/caserecce-friarielli-e-speck/pr-2667",
+   "desc": "Gustose CASERECCE avvolte da una crema di z",
+   "portion": 350,
+   "kcal": 800,
+   "p": 46,
+   "c": 90,
+   "f": 27,
+   "unknown": [],
+   "ok": true,
+   "ing": [
+    {
+     "name": "CASERECCE",
      "g": 125
     },
     {
-     "name": "SALSICCIA",
+     "name": "Crema di friarielli e GRANA",
      "g": 60
     },
     {
-     "name": "PANNA+PARMIGIANO",
-     "g": 20
+     "name": "Speck",
+     "g": 40
+    }
+   ]
+  },
+  {
+   "id": 2666,
+   "name": "Caciucco alla Livornese",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/caciucco-alla-livornese/pr-2666",
+   "desc": "",
+   "portion": 400,
+   "kcal": 520,
+   "p": 60,
+   "c": 53,
+   "f": 7,
+   "unknown": [],
+   "ok": true,
+   "ing": [
+    {
+     "name": "CALAMARI",
+     "g": 100
+    },
+    {
+     "name": "GAMBERI",
+     "g": 110
+    },
+    {
+     "name": "COZZE",
+     "g": 80
+    },
+    {
+     "name": "MERLUZZO",
+     "g": 50
+    },
+    {
+     "name": "Pomodoro",
+     "g": 120
+    },
+    {
+     "name": "PANE raffermo",
+     "g": 80
+    },
+    {
+     "name": "Olive",
+     "g": 10
     }
    ]
   }
  ],
- "updated": "2026-11-28T16:00:08.298Z",
- "checked": "2026-12-03T11:03:06.692Z",
- "week": "2026-11-30"
+ "updated": "2026-12-08T17:36:27.733Z",
+ "checked": "2026-12-08T17:36:27.733Z",
+ "week": "2026-12-07"
 }
