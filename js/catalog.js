@@ -72,6 +72,12 @@ export const EXERCISES = [
     'Chiudi le braccia davanti al petto come ad abbracciare un albero, espirando. Stringi il petto per un istante.',
     'Apri lento fino a quando le mani sono in linea con le spalle, non oltre.',
     'L’angolo dei gomiti resta lo stesso dall’inizio alla fine: non trasformarlo in una spinta.'], { base: true }),
+  // foto di Giabba 8/12: la macchina "Pectoral fly" della sua palestra, gomiti e avambracci sui cuscinetti
+  E('Pec_Deck_Pads', 'Pectoral fly (cuscinetti)', 'petto', 'iso', { petto: 1 }, 'Butterfly', 'macchina', [
+    'Sedile regolato con i gomiti appena sotto l’altezza delle spalle. Gomiti e avambracci appoggiati sui cuscinetti, schiena contro lo schienale.',
+    'Porta i cuscinetti uno verso l’altro davanti al petto spingendo con i gomiti, espirando. Stringi il petto per un istante.',
+    'Torna indietro lento fino a sentire il petto allungato, senza far sbattere i pesi.',
+    'Spingi con i gomiti, non con le mani. Con i perni alla base dei bracci scegli una partenza comoda.'], {}),
   E('Dumbbell_Flyes', 'Croci manubri', 'petto', 'iso', { petto: 1 }, 'Butterfly', 'manubri', [
     'Sdraiato sulla panca piana, manubri sopra il petto con i palmi che si guardano, gomiti appena piegati.',
     'Apri le braccia di lato in un ampio arco finché senti il petto allungarsi.',
@@ -604,7 +610,7 @@ export const HOME_PLAN = {
 for (const m of Object.keys(HOME_PLAN)) for (const id of Object.keys(HOME_PLAN[m])) EX[id].home = true;
 
 // Macchine che fanno più esercizi sulla stessa postazione (utile per le superserie)
-const STATIONS = { Butterfly: 'pecdeck', Reverse_Machine_Flyes: 'pecdeck', Leg_Press: 'legpress', Calf_Press_On_The_Leg_Press_Machine: 'legpress' };
+const STATIONS = { Butterfly: 'pecdeck', Pec_Deck_Pads: 'pecdeck', Reverse_Machine_Flyes: 'pecdeck', Leg_Press: 'legpress', Calf_Press_On_The_Leg_Press_Machine: 'legpress' };
 for (const [id, st] of Object.entries(STATIONS)) EX[id].station = st;
 
 // Ordine degli attrezzi quando si cambia (macchina occupata → cavo → manubri → ...)

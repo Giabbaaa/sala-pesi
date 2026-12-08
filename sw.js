@@ -1,5 +1,5 @@
 // Service worker: tutto in cache per funzionare offline in palestra.
-const VERSION = 'v1.29';
+const VERSION = 'v1.30';
 const ASSETS = [
 "./",
 "index.html",
@@ -42,6 +42,8 @@ const ASSETS = [
 "img/ex/Butt_Lift_Bridge_1.jpg",
 "img/ex/Butterfly_0.jpg",
 "img/ex/Butterfly_1.jpg",
+"img/ex/Pec_Deck_Pads_0.jpg",
+"img/ex/Pec_Deck_Pads_1.jpg",
 "img/ex/Cable_Crossover_0.jpg",
 "img/ex/Cable_Crossover_1.jpg",
 "img/ex/Cable_Crunch_0.jpg",

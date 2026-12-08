@@ -1103,7 +1103,7 @@ function viewImpostazioni() {
         <button class="ghost" data-act="snap" data-k="${x.k}">${ui.confirmSnap === x.k ? 'Conferma' : 'Ripristina'}</button></div>`; }).join('')}` : ''}
     <button class="danger" style="margin-top:14px" data-act="reset">${ui.confirmReset ? 'Tocca di nuovo per cancellare tutto' : 'Cancella tutti i dati'}</button>
   </section>
-  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.29 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
+  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.30 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
 }
 
 // I manubri di casa: peso del manico e dischi (servono per i pesi delle sedute a casa)
@@ -1719,7 +1719,7 @@ async function loadInbox() {
     if (!(x.fix || []).every(f => EX[f.ex] && (!f.to || EX[f.to]))) continue;
     if (!added.length) snapshot(JSON.stringify(state), 'prima di aggiungere le serie dalla chat');
     applyInbox(x); done.push(x.id);
-    added.push(...(x.add || []).filter(a => a.sets.length).map(a => `${EX[a.ex].name} (${dayLabel(x.date).toLowerCase()})`));
+    added.push(...(x.add || []).filter(a => a.sets.length || a.plan).map(a => `${EX[a.ex].name} (${a.sets.length ? dayLabel(x.date).toLowerCase() : 'nella seduta di oggi'})`));
     added.push(...(x.fix || []).map(f => `${EX[f.to || f.ex].name}${f.kgAdd ? ` (+${kg(f.kgAdd)} kg)` : ''}`));
   }
   if (!added.length) return;
@@ -1749,7 +1749,14 @@ function applyInbox(x) {
     // l'esercizio è già nella seduta senza serie (per esempio saltato): le serie vanno lì, senza doppione
     const empty = sets.length && cur.items.find(i => i.id === a.ex && !logged(i).length);
     if (empty) { Object.assign(empty, { sets, skipped: false, planSets: Math.max(empty.planSets || 0, sets.length), kg: sets.at(-1).kg }); continue; }
-    if (!sets.length) continue;
+    // solo in programma (plan: serie previste), nella seduta di oggi ancora aperta
+    if (!sets.length) {
+      if (a.plan && open && x.date === today() && !cur.items.some(i => i.id === a.ex)) {
+        const k = cur.items.findIndex(i => i.id === a.after), it = { ...newItem(a.ex, !!cur.home), planSets: a.plan, sets: [], skipped: false, added: true };
+        if (k >= 0) cur.items.splice(k + 1, 0, it); else cur.items.push(it);
+      }
+      continue;
+    }
     cur.items.push({ ...newItem(a.ex, false), planSets: sets.length, sets, skipped: false, added: true, learned: true });
     if (x.date >= E.addDays(today(), -7)) E.learnChoice(state, { chosen: a.ex, today: x.date });   // scelta tua: conta per le priorità
   }

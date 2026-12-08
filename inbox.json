@@ -96,6 +96,18 @@
           ]
         }
       ]
+    },
+    {
+      "id": "2026-12-08-pectoral-fly",
+      "date": "2026-12-08",
+      "add": [
+        {
+          "ex": "Pec_Deck_Pads",
+          "sets": [],
+          "plan": 3,
+          "after": "Butterfly"
+        }
+      ]
     }
   ]
 }
