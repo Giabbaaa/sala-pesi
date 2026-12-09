@@ -25,7 +25,7 @@ export const round10 = x => Math.round(x / 10) * 10;
 // - ogni cambio di formato alza SCHEMA e aggiunge un passo in MIGRATIONS, che trasforma senza cancellare;
 // - gli id degli esercizi non si cancellano né si rinominano: un esercizio tolto diventa hidden: true;
 // - prima di ogni migrazione l'app salva una copia dei dati com'erano (vedi app.js, snapshot).
-export const SCHEMA = 9;
+export const SCHEMA = 10;
 
 export function initialState() {
   return {
@@ -92,6 +92,26 @@ const MIGRATIONS = {
     if (n) {
       n.kcal = n.lastAdj ? Math.max(1700, (n.kcal || 2150) - 300) : 1850;
       if (!n.proteinBaseWeight && (n.protein == null || n.protein === 160)) n.protein = 170;
+    }
+    return s;
+  },
+  9: s => {   // 9 → 10: esercizi fissi (doc di ricerca 9/12, chiesto da Giabba): priorità 3 = fisso, ogni volta e in quest'ordine.
+    // Una volta sola; dopo si cambia in Piano. Gli altri esercizi restano come erano, tranne i 3 non in elenco che passano a 2.
+    const P = s.settings?.plan;
+    if (P) {
+      const SET = {
+        petto: [['Leverage_Chest_Press', 3], ['Butterfly', 3]],
+        laterali: [['Cable_Seated_Lateral_Raise', 3], ['Machine_Shoulder_Military_Press', 3], ['Side_Lateral_Raise', 2]],
+        tricipiti: [['Triceps_Pushdown_-_Rope_Attachment', 3], ['Cable_Rope_Overhead_Triceps_Extension', 3], ['Dip_Machine', 2]],
+        bicipiti: [['Incline_Dumbbell_Curl', 3], ['One_Arm_Dumbbell_Preacher_Curl', 3], ['Cable_Hammer_Curls_-_Rope_Attachment', 2], ['Machine_Bicep_Curl', 1], ['Machine_Preacher_Curls', 1]],
+        schiena: [['Wide-Grip_Lat_Pulldown', 3], ['Seated_Cable_Rows', 3]],
+      };
+      for (const [m, list] of Object.entries(SET)) {
+        const old = P[m] || {}, ids = new Set(list.map(x => x[0])), nu = {};
+        for (const [id, v] of list) nu[id] = v;
+        for (const [id, v] of Object.entries(old)) if (!ids.has(id)) nu[id] = v === 3 ? 2 : v;
+        P[m] = nu;
+      }
     }
     return s;
   },
@@ -233,7 +253,8 @@ export function learnChoice(state, { chosen = null, rejected = null, home = fals
   const plan = home ? (S.homePlan = S.homePlan || JSON.parse(JSON.stringify(HOME_PLAN))) : S.plan;
   const ok = id => id && id !== 'cardio' && EX[id] && !EX[id].hidden && EX[id].muscle && (!home || EX[id].home);
   const pr = id => (plan[EX[id].muscle] || {})[id] || 0;
-  const hadAnchor = ok(rejected) && pr(rejected) === 3 && Object.values(plan[EX[rejected].muscle] || {}).filter(p => p === 3).length === 1;
+  // in palestra ogni fisso (9/12); a casa solo se era l'unico "sempre" del muscolo
+  const hadAnchor = ok(rejected) && pr(rejected) === 3 && (!home || Object.values(plan[EX[rejected].muscle] || {}).filter(p => p === 3).length === 1);
   const changes = [];
   const set = (id, to) => {
     const m = EX[id].muscle, p = plan[m] = plan[m] || {}, from = p[id] || 0;
@@ -255,9 +276,11 @@ export function learnChoice(state, { chosen = null, rejected = null, home = fals
   };
   bump(rejected, -1);
   bump(chosen, +1);
-  // il muscolo aveva un solo esercizio "sempre" ed è sceso: lo sostituisce quello scelto al suo posto
+  // un esercizio fisso è sceso (cambiato in 2 giorni diversi): quello scelto diventa fisso al suo posto, nello stesso ordine
   if (hadAnchor && pr(rejected) < 3 && ok(chosen) && EX[chosen].muscle === EX[rejected].muscle && pr(chosen) < 3) {
     set(chosen, 3); L[learnKey(chosen, home)] = { s: 0, d: today, t: 1 };
+    const m = EX[chosen].muscle, e = Object.entries(plan[m]).filter(([id]) => id !== chosen), i = e.findIndex(([id]) => id === rejected);
+    e.splice(i < 0 ? e.length : i, 0, [chosen, 3]); plan[m] = Object.fromEntries(e);
   }
   return changes;
 }
@@ -335,6 +358,7 @@ function pairUp(state, items, today, dry = false) {
         for (const keep of [...keepL].sort((x, y) => prio(y) - prio(x))) {
           for (const sw of [...swapL].sort((x, y) => prio(x) - prio(y))) {
             if (inDueZone(state, sw.id)) continue;      // copre una zona rimasta scoperta: resta
+            if (prio(sw) >= 3) continue;                // un esercizio fisso resta sempre quello
             // un esercizio a priorità alta si cambia solo con un altro a priorità alta
             // un complementare si cambia con un altro complementare se c'è (la rotazione non torna all'àncora)
             const anc = id => prio(sw) < 3 && exPrio(state, id) === 3 ? 1 : 0;
@@ -356,7 +380,15 @@ function pairUp(state, items, today, dry = false) {
 }
 
 // ---------- Storico ----------
-const workSets = it => (it.sets || []).filter(s => s && s.reps > 0);
+// Serie in rampa (doc di ricerca 9/12): sotto l'85% del carico più alto dell'esercizio quel giorno, se non è "al limite",
+// è riscaldamento: non conta nelle serie per muscolo, nel recupero né nella progressione.
+const WARM_FRAC = 0.85;
+const workSets = it => {
+  const s = (it.sets || []).filter(x => x && x.reps > 0);
+  const top = Math.max(0, ...s.map(x => x.kg || 0));
+  return top > 0 ? s.filter(x => (x.kg || 0) >= top * WARM_FRAC - 1e-9 || x.eff === 'limite') : s;
+};
+export const isWarmSet = (it, x) => !!x && x.reps > 0 && !workSets(it).includes(x);
 
 // Prestazioni passate di un esercizio, dalla più recente
 export function history(state, id) {
@@ -826,8 +858,9 @@ export function suggestion(state, id, today = dayKey(), home = false) {
     const kg = noKg ? 0 : snapLoad(state, id, START_LOADS[id] ?? null);
     return { kg, reps: r.min, note: kg == null ? 'Prima serie di prova: scegli tu il carico' : '', last: null };
   }
-  const last = h[0]; const sets = last.sets;
-  const kg0 = sets[0].kg || 0;
+  const last = h[0]; const sets = last.sets;   // solo le serie di lavoro (senza la rampa)
+  const kg0 = Math.max(0, ...sets.map(s => s.kg || 0));
+  const first = sets.find(s => (s.kg || 0) >= kg0 - 1e-9) || sets[0];
   const minReps = Math.min(...sets.map(s => s.reps));
   const gap = longestBreak(state, last.date, today);
   let kg = kg0, reps = Math.max(r.min, Math.min(r.max, minReps + (isTime ? 5 : 1))), note = '';
@@ -844,7 +877,7 @@ export function suggestion(state, id, today = dayKey(), home = false) {
       kg = exSettings(state, id).lb ? one : Math.min(stepLoad(state, id, kg0, steps), Math.max(one, snapLoad(state, id, kg0 * 1.1)));
       reps = r.min; note = exSettings(state, id).lb ? `Sali di carico: +${kgToLb(kg) - kgToLb(snapLoad(state, id, kg0))} lb` : `Sali di carico: +${fmtKg(kg - kg0)} kg`;
     }
-  } else if (sets[0].reps < r.min && sets[0].eff === 'limite' && !noKg) {
+  } else if (first.reps < r.min && first.eff === 'limite' && !noKg) {
     kg = Math.max(stepLoad(state, id, 0, 1), down(kg0, 0.925)); reps = r.min; note = 'Troppo pesante l’ultima volta: carico ridotto';
   }
   if (noKg) kg = 0;
@@ -852,9 +885,11 @@ export function suggestion(state, id, today = dayKey(), home = false) {
   return { kg, reps, note, last };
 }
 
+// Riscaldamento sul primo esercizio di un muscolo: multiarticolare 2 serie, isolamento una serie leggera da 10
 export function warmups(state, id, kg) {
   const e = EX[id];
-  if (e.type !== 'multi' || !kg) return [];
+  if (!kg || !['multi', 'iso'].includes(e.type)) return [];
+  if (e.type === 'iso') { const w = snapLoad(state, id, kg * 0.5); return w > 0 && w < kg ? [{ kg: w, reps: 10 }] : []; }
   return [{ kg: snapLoad(state, id, kg * 0.5), reps: 10 }, { kg: snapLoad(state, id, kg * 0.75), reps: 5 }];
 }
 
@@ -1023,7 +1058,7 @@ export function seedSession(state, today, plan = null) {
     for (const m of MUSCLE_ORDER) {
       if (need[m] < 3 || chosen.some(x => mOf(x) === m)) continue;
       const pool = poolOf(state, m).filter(id => !used.has(id)).sort(byPrio(state));
-      const z = zoneDue(state, m), id = (z && pool.find(i => z.ids.includes(i))) || (!anchorTurn(state, m) && pool.find(i => exPrio(state, i) < 3)) || pool[0];
+      const z = zoneDue(state, m), id = (z && pool.find(i => z.ids.includes(i))) || fixedOf(state, m, i => pool.includes(i))[0] || pool[0];
       if (id) { used.add(id); chosen.push({ id, sets: Math.min(5, Math.round(need[m])) }); if (z?.ids.includes(id)) zoned[id] = z.name; }
     }
   }
@@ -1139,11 +1174,16 @@ function reasonFor(state, plan, items, { cut = 0, dur = 60, seed = null } = {}) 
 export const FLOOR = 2;
 const hasCompoundAnchor = (state, m) => anchorsOf(state, m).some(id => EX[id].type === 'multi');
 
-// Quando c'è posto per un solo esercizio di un muscolo: àncora una volta, la volta dopo il complementare
-// usato meno di recente (così non spariscono petto alto, brachiale, capo lungo del tricipite)
-function anchorTurn(state, m) {
-  const a = anchorsOf(state, m);
-  return !a.length || !a.some(id => sinceUse(state, id, m) === 0);
+// Esercizi fissi (priorità 3, doc di ricerca 9/12): ogni volta che il muscolo lavora, sempre gli stessi e nello
+// stesso ordine (quello di Piano). Con un posto solo va il primo; due fissi che lavorano il muscolo allo stesso modo
+// (stesso lavoro diretto) si alternano, altrimenti vince il più diretto (laterali: le alzate, non la shoulder press).
+export function fixedOf(state, m, avail = null) {
+  const ids = Object.keys(state.settings.plan[m] || {}).filter(id => EX[id] && !EX[id].hidden && EX[id].muscle === m && exPrio(state, id) === 3 && (!avail || avail(id)));
+  if (ids.length < 2) return ids;
+  const w = id => EX[id].work[m] || 0, best = Math.max(...ids.map(w));
+  const top = ids.filter(id => w(id) === best);
+  const first = top.length > 1 ? [...top].sort((a, b) => lastUse(state, a) - lastUse(state, b))[0] : top[0];
+  return [first, ...ids.filter(id => id !== first)];
 }
 // Zona del muscolo (petto alto, capo lungo, brachiale) scoperta da 2 sedute di quel muscolo, anche per un cambio:
 // la seduta dopo sceglie un esercizio che la copre (tra quelli non a "mai")
@@ -1160,14 +1200,12 @@ export function zoneDue(state, m, n = 2) {
 }
 const inDueZone = (state, id) => !!zoneDue(state, EX[id]?.muscle)?.ids.includes(id);
 
-function keeper(state, m, exs) {
-  const A = exs.filter(x => exPrio(state, x.id) === 3), C = exs.filter(x => exPrio(state, x.id) < 3);
-  // la zona scoperta passa davanti, ma non nel turno dell'àncora (arriva la volta dopo)
-  const z = zoneDue(state, m), zi = z && exs.find(x => z.ids.includes(x.id));
-  if (zi && !(A.length && anchorTurn(state, m))) return zi;
-  if (!A.length || !C.length) return [...exs].sort((a, b) => exPrio(state, b.id) - exPrio(state, a.id))[0];
-  const lru = (a, b) => lastUse(state, a.id) - lastUse(state, b.id);
-  return anchorTurn(state, m) ? [...A].sort(lru)[0] : [...C].sort(lru)[0];
+// Ordine dei tagli tra gli esercizi di un muscolo: prima quelli a turno (la priorità più bassa prima), poi il secondo
+// fisso, per ultimo il primo. Un esercizio già iniziato si toglie solo se non c'è altro.
+function dropOrder(state, m, exs) {
+  const fx = fixedOf(state, m);
+  const key = x => { const i = fx.indexOf(x.id); return i < 0 ? exPrio(state, x.id) : 10 + (fx.length - i); };
+  return [...exs].sort((a, b) => (!!a.sets?.length - !!b.sets?.length) || key(a) - key(b));
 }
 
 // Finestra per muscolo (per i tagli di tempo e la mini a casa): gli stessi numeri del piano del giorno
@@ -1203,11 +1241,7 @@ function fitTime(state, items, ctx, budget, warm, pair = true) {
     if (!exs.length) return null;
     const big = [...exs].sort((a, b) => b.planSets - a.planSets)[0];
     if (big.planSets > 2) return { it: big, n: 1, apply: () => { big.planSets--; } };
-    // un esercizio già iniziato resta (si toglie per ultimo)
-    const started = exs.filter(x => x.sets?.length);
-    const keep = exs.length > 1 ? (started[0] || keeper(state, m, exs)) : null;
-    const others = exs.filter(x => x !== keep), fresh = others.filter(x => !x.sets?.length);
-    const drop = (fresh.length ? fresh : others).sort((a, b) => exPrio(state, a.id) - exPrio(state, b.id))[0];
+    const drop = dropOrder(state, m, exs)[0];
     return { it: drop, n: restSets(drop), apply: () => { if (drop.sets?.length) drop.planSets = drop.sets.length; else items.splice(items.indexOf(drop), 1); } };
   };
   const ok = (m, s, kind) => {
@@ -1274,22 +1308,22 @@ function dynamicSession(state, today, now, dur, plan) {
     const lru = (a, b) => lastUse(state, a) - lastUse(state, b);
     const by = lv => poolOf(state, m).filter(id => exPrio(state, id) === lv && !used.has(id)).sort(lru);
     const low = by(1); const due = low.filter(id => sinceUse(state, id, m) >= 6).slice(0, 1);
-    const anchors = by(3), comps = [...due, ...by(2), ...low.filter(id => !due.includes(id))];
+    // prima i fissi, sempre gli stessi e nello stesso ordine; poi quelli a turno, il meno recente prima
+    const fixed = fixedOf(state, m, id => poolOf(state, m).includes(id) && !used.has(id));
+    const turns = [...due, ...by(2), ...low.filter(id => !due.includes(id))];
     // 1 esercizio fino a 4 serie, 2 fino a 8, poi 3 (se ce ne sono abbastanza); max 5 serie per esercizio
     const want = Math.max(plan.minEx?.[m] || 1, total <= 4 ? 1 : total <= 8 ? 2 : 3);
-    // con un solo esercizio si alterna: àncora una volta, la volta dopo il complementare usato meno di recente;
-    // se il muscolo ha una zona (petto alto, capo lungo, brachiale), il turno del complementare va a lei
-    const zc = ZONES[m] ? comps.filter(id => ZONES[m].ids.includes(id)) : [];
-    let cands = want === 1 && comps.length && !anchorTurn(state, m) ? [...zc, ...comps.filter(id => !zc.includes(id)), ...anchors] : [...anchors, ...comps];
+    let cands = [...fixed, ...turns];
     if (!cands.length) continue;
     const k = Math.max(1, Math.min(want, cands.length));
-    // zona scoperta da 2 sedute (petto alto, capo lungo, brachiale): uno degli esercizi la copre
-    const z = zoneDue(state, m);
-    // con un solo esercizio e il turno dell'àncora, l'àncora resta: la zona arriva la volta dopo (turno del complementare)
-    const anchorKeeps = k === 1 && anchors.includes(cands[0]) && comps.length && anchorTurn(state, m);
-    if (z && !anchorKeeps && !cands.slice(0, k).some(id => z.ids.includes(id))) {
-      const zi = cands.filter(id => z.ids.includes(id)).sort((a, b) => lastUse(state, a) - lastUse(state, b))[0];
-      if (zi) { cands = cands.filter(id => id !== zi); cands.splice(k - 1, 0, zi); }
+    // zona (petto alto, capo lungo, brachiale): se un fisso la copre niente; se no, scoperta da 2 sedute, va nel posto a
+    // turno; se quel posto non c'è, ogni 3 sedute del muscolo prende il posto del secondo fisso, mai del primo
+    let z = null;
+    if (ZONES[m] && !cands.slice(0, k).some(id => ZONES[m].ids.includes(id))) {
+      const slot = k > fixed.length ? fixed.length : k >= 2 ? 1 : -1;
+      z = slot >= 0 ? zoneDue(state, m, slot === fixed.length ? 2 : 3) : null;
+      const zi = z && cands.filter(id => z.ids.includes(id)).sort((a, b) => exPrio(state, b) - exPrio(state, a) || lastUse(state, a) - lastUse(state, b))[0];
+      if (zi) { cands = cands.filter(id => id !== zi); cands.splice(slot, 0, zi); } else z = null;
     }
     total = Math.min(total, k * 5);
     const chunks = Array.from({ length: k }, (_, i) => Math.floor(total / k) + (i < total % k ? 1 : 0));
@@ -1298,7 +1332,7 @@ function dynamicSession(state, today, now, dur, plan) {
       used.add(id);
       const it = makeItem(state, id, Math.max(2, n), today);
       if (ctx.cap[m] < 10) it.cap = ctx.cap[m];
-      if (z?.ids.includes(id) && !it.note) it.note = `Per il ${z.name}: mancava da 2 sedute`;
+      if (z?.ids.includes(id) && !it.note) it.note = `Per il ${z.name}: mancava da qualche seduta`;
       items.push(it);
       for (const [mm, w] of Object.entries(EX[id].work)) need[mm] -= w * Math.max(2, n);
     });

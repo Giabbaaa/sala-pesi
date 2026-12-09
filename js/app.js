@@ -707,7 +707,8 @@ function viewSession() {
         <div class="note"><b>Nota personale</b><input type="text" placeholder="es. sedile al 4" value="${esc(st.note)}" data-in="note" data-id="${it.id}"></div></div>` : ''}
       ${(() => { const sw = swapButtons(c, g, it, idx, usedIds); return sw ? `<div class="ctrls">${sw}</div>` : ''; })()}`;
     const wu = !logged(it).length ? E.warmups(state, it.id, it.kg) : [];
-    const firstForMuscle = c.items.findIndex(x => x.id !== 'cardio' && EX[x.id]?.muscle === e.muscle && EX[x.id].type === 'multi') === idx;
+    // riscaldamento solo sul primo esercizio del muscolo nella seduta (multiarticolare o isolamento)
+    const firstForMuscle = c.items.findIndex(x => x.id !== 'cardio' && EX[x.id]?.muscle === e.muscle) === idx;
     if (wu.length && firstForMuscle) html += `<p class="small" style="margin-top:10px"><b>Riscaldamento:</b> ${wu.map(w => `1×${w.reps} a ${load(it.id, w.kg)}`).join(', poi ')}</p>`;
     if (it.note && !logged(it).length) html += `<p class="small" style="margin-top:6px;color:var(--ok)">${esc(it.note)}</p>`;
 
@@ -915,7 +916,7 @@ function viewPiano() {
   <div class="seg place"><button class="${home ? '' : 'on'}" data-act="plan-place" data-v="gym">In palestra</button><button class="${home ? 'on' : ''}" data-act="plan-place" data-v="home">A casa</button></div>
   <p class="small muted">Accanto al muscolo: quante serie fargli fare. Sotto, tocca un esercizio per cambiarne la priorità, tienilo premuto per vedere com’è.</p>
   <p class="small muted" style="margin-top:6px">Si aggiornano anche da sole: dalla seconda volta, l’esercizio che scegli al posto di un altro sale e quello che lasci scende.</p>
-  <div class="legend"><span><i class="dot lv3"></i>alta: sempre, misura i progressi</span><span><i class="dot lv2"></i>media: a rotazione</span><span><i class="dot lv1"></i>bassa: ogni tanto</span><span>senza colore: mai</span></div>
+  <div class="legend"><span><i class="dot lv3"></i>alta: fisso, ogni volta e per primo</span><span><i class="dot lv2"></i>media: a turno dopo i fissi</span><span><i class="dot lv1"></i>bassa: ogni tanto</span><span>senza colore: mai</span></div>
   ${MUSCLE_ORDER.map(m => {
     const groups = EQUIP_GROUPS.map(g => ({ ...g, list: EXERCISES.filter(e => e.muscle === m && visible(e) && (!home || e.home) && g.eq.includes(e.equip)) })).filter(g => g.list.length);
     return `<div class="pm"><div class="head"><b>${MUSCLES[m].name}</b>
@@ -1103,7 +1104,7 @@ function viewImpostazioni() {
         <button class="ghost" data-act="snap" data-k="${x.k}">${ui.confirmSnap === x.k ? 'Conferma' : 'Ripristina'}</button></div>`; }).join('')}` : ''}
     <button class="danger" style="margin-top:14px" data-act="reset">${ui.confirmReset ? 'Tocca di nuovo per cancellare tutto' : 'Cancella tutti i dati'}</button>
   </section>
-  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.30 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
+  <p class="small muted" style="text-align:center;margin-top:16px">Sala Pesi · versione 1.31 · dati formato ${E.SCHEMA}<br>Immagini esercizi: Free Exercise DB (pubblico dominio)</p>`;
 }
 
 // I manubri di casa: peso del manico e dischi (servono per i pesi delle sedute a casa)

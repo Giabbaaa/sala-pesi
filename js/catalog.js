@@ -288,6 +288,12 @@ export const EXERCISES = [
     'Sali con i palmi in avanti, tenendo i gomiti fermi.',
     'Scendi lento fino a braccia distese: il bicipite si allunga molto.',
     'Carico più leggero del curl in piedi.'] ),
+  // Giabba 9/12: in piedi dietro la panca inclinata a 60°, braccio disteso sullo schienale (una Scott con manubrio)
+  E('One_Arm_Dumbbell_Preacher_Curl', 'Curl Scott su panca a 60° con manubrio', 'bicipiti', 'iso', { bicipiti: 1 }, 'Machine_Preacher_Curls', 'manubri', [
+    'In piedi dietro la panca inclinata a 60°, il braccio disteso sullo schienale, l’ascella contro il bordo, manubrio in mano.',
+    'Sali con il palmo in alto fino alla spalla, stringendo il bicipite.',
+    'Scendi lento fino a braccio quasi disteso: la parte vicino al gomito lavora di più.',
+    'Il braccio non si stacca dallo schienale. Prima un braccio, poi l’altro.'] ),
   E('Concentration_Curls', 'Curl di concentrazione', 'bicipiti', 'iso', { bicipiti: 1 }, 'Dumbbell_Bicep_Curl', 'manubri', [
     'Seduto, gomito appoggiato all’interno della coscia, manubrio a braccio disteso.',
     'Sali stringendo il bicipite fino alla spalla.',
@@ -644,11 +650,12 @@ export const VOLUME = {
 
 // Priorità per esercizio: 3 alta (sempre), 2 media (a rotazione), 1 bassa (ogni tanto)
 export const DEFAULT_PLAN = {
-  petto:       { Leverage_Chest_Press: 3, Leverage_Incline_Chest_Press: 2, Cable_Crossover: 2, Butterfly: 2, Low_Cable_Crossover: 1, Incline_Dumbbell_Press: 1 },
-  laterali:    { Cable_Seated_Lateral_Raise: 3, Side_Lateral_Raise: 2 },
-  bicipiti:    { Machine_Bicep_Curl: 3, Standing_Biceps_Cable_Curl: 3, 'Cable_Hammer_Curls_-_Rope_Attachment': 2, Incline_Dumbbell_Curl: 1 },
-  tricipiti:   { 'Triceps_Pushdown_-_Rope_Attachment': 3, Cable_Rope_Overhead_Triceps_Extension: 2, Dip_Machine: 2, Standing_Dumbbell_Triceps_Extension: 1 },
-  schiena:     { 'Wide-Grip_Lat_Pulldown': 3, Seated_Cable_Rows: 2, Leverage_Iso_Row: 2, 'Close-Grip_Front_Lat_Pulldown': 2, 'One-Arm_Dumbbell_Row': 1 },
+  // priorità 3 = esercizi fissi (doc di ricerca 9/12): ogni volta che il muscolo lavora, in quest'ordine
+  petto:       { Leverage_Chest_Press: 3, Butterfly: 3, Leverage_Incline_Chest_Press: 2, Cable_Crossover: 2, Pec_Deck_Pads: 2, Low_Cable_Crossover: 1, Incline_Dumbbell_Press: 1 },
+  laterali:    { Cable_Seated_Lateral_Raise: 3, Machine_Shoulder_Military_Press: 3, Side_Lateral_Raise: 2 },
+  bicipiti:    { Incline_Dumbbell_Curl: 3, One_Arm_Dumbbell_Preacher_Curl: 3, 'Cable_Hammer_Curls_-_Rope_Attachment': 2, Machine_Bicep_Curl: 1, Machine_Preacher_Curls: 1 },
+  tricipiti:   { 'Triceps_Pushdown_-_Rope_Attachment': 3, Cable_Rope_Overhead_Triceps_Extension: 3, Dip_Machine: 2, Standing_Dumbbell_Triceps_Extension: 1 },
+  schiena:     { 'Wide-Grip_Lat_Pulldown': 3, Seated_Cable_Rows: 3, Leverage_Iso_Row: 2, 'Close-Grip_Front_Lat_Pulldown': 2, 'One-Arm_Dumbbell_Row': 1 },
   posteriori:  { Reverse_Machine_Flyes: 3, Face_Pull: 2, Cable_Rear_Delt_Fly: 1 },
   addome:      { Ab_Crunch_Machine: 3, Cable_Crunch: 2, Plank: 2, Pallof_Press: 2 },
   quadricipiti:{ Leg_Press: 3, Leg_Extensions: 2 },
