@@ -63,15 +63,11 @@
    "url": "https://www.nutreetionlab.com/it/piatti/schiacciata-romana/pr-2619",
    "desc": "SCHIACCIATA Romana farcita con insalata misticanza, ASIAGO, hummus di ceci e pomodori secchi.",
    "portion": 300,
-   "kcal": 300,
-   "p": 13,
-   "c": 31,
-   "f": 16,
-   "unknown": [
-    "SCHIACCIATA",
-    "ASIAGO",
-    "Misticanza"
-   ],
+   "kcal": 700,
+   "p": 31,
+   "c": 65,
+   "f": 37,
+   "unknown": [],
    "ok": true,
    "ing": [
     {
@@ -220,7 +216,7 @@
    ]
   }
  ],
- "updated": "2026-12-08T17:36:27.733Z",
- "checked": "2026-12-08T17:36:27.733Z",
+ "updated": "2026-12-09T23:56:17.425Z",
+ "checked": "2026-12-09T23:56:17.425Z",
  "week": "2026-12-07"
 }
