@@ -25,7 +25,7 @@ export const round10 = x => Math.round(x / 10) * 10;
 // - ogni cambio di formato alza SCHEMA e aggiunge un passo in MIGRATIONS, che trasforma senza cancellare;
 // - gli id degli esercizi non si cancellano né si rinominano: un esercizio tolto diventa hidden: true;
 // - prima di ogni migrazione l'app salva una copia dei dati com'erano (vedi app.js, snapshot).
-export const SCHEMA = 10;
+export const SCHEMA = 11;
 
 export function initialState() {
   return {
@@ -93,6 +93,10 @@ const MIGRATIONS = {
       n.kcal = n.lastAdj ? Math.max(1700, (n.kcal || 2150) - 300) : 1850;
       if (!n.proteinBaseWeight && (n.protein == null || n.protein === 160)) n.protein = 170;
     }
+    return s;
+  },
+  10: s => {   // 10 → 11: addome a casa senza sdraiarsi (Giabba 13/12): in piedi o seduto; quelli a terra a "mai"
+    if (s.settings?.homePlan) s.settings.homePlan.addome = JSON.parse(JSON.stringify(HOME_PLAN.addome));
     return s;
   },
   9: s => {   // 9 → 10: esercizi fissi (doc di ricerca 9/12, chiesto da Giabba): priorità 3 = fisso, ogni volta e in quest'ordine.

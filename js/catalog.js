@@ -570,6 +570,42 @@ export const EXERCISES = [
     'Porta le ginocchia verso il petto staccando il bacino da terra, espirando.',
     'Scendi lento senza appoggiare i piedi.',
     'Muovi il bacino, non dare slancio con le gambe.'], { home: true }),
+  // Addome a casa senza sdraiarsi (Giabba 13/12): in piedi o seduto sulla sedia
+  E('Seated_Leg_Tucks', 'Ginocchia al petto seduto', 'addome', 'bw', { addome: 1 }, 'Seated_Flat_Bench_Leg_Pull-In', 'corpo', [
+    'Seduto sul bordo della sedia, mani ai lati del sedile, busto un po’ indietro, piedi sollevati da terra.',
+    'Porta le ginocchia verso il petto stringendo l’addome, espirando.',
+    'Torna giù lento senza appoggiare i piedi.',
+    'Se il ginocchio destro dà fastidio, tieni le gambe piegate e fai un movimento più corto.'], { home: true }),
+  E('Seated_Flat_Bench_Leg_Pull-In', 'Tuck seduto', 'addome', 'bw', { addome: 1 }, 'Seated_Leg_Tucks', 'corpo', [
+    'Seduto sul bordo della sedia, mani ai lati, busto inclinato indietro, gambe distese in avanti sollevate.',
+    'Raccogli le ginocchia al petto e avvicina il busto alle ginocchia.',
+    'Allunga di nuovo le gambe senza toccare terra.',
+    'Più dura della versione a ginocchia piegate: se il ginocchio dà fastidio, usa quella.'], { home: true }),
+  E('Dumbbell_Side_Bend', 'Crunch laterale con manubrio', 'addome', 'core', { addome: 1 }, 'Dumbbell_Wood_Chop', 'manubri', [
+    'In piedi, un manubrio in una mano lungo il fianco, l’altra mano sul fianco.',
+    'Piegati di lato verso il manubrio, poi risali stringendo il fianco opposto.',
+    'Fai tutte le ripetizioni da un lato, poi cambia mano.',
+    'Solo di lato: niente torsioni né spinte in avanti del bacino.'], { home: true, also: ['obliqui'] }),
+  E('Dumbbell_Wood_Chop', 'Woodchop con manubrio', 'addome', 'core', { addome: 1 }, 'Dumbbell_Side_Bend', 'manubri', [
+    'In piedi, piedi larghi, un manubrio tenuto con due mani sopra la spalla destra.',
+    'Porta il manubrio in diagonale verso il fianco sinistro ruotando il busto, braccia quasi tese.',
+    'Torna su controllato. Tutte le ripetizioni da un lato, poi l’altro.',
+    'Le foto mostrano il cavo: il movimento è lo stesso. Ruota con il busto, non solo con le braccia.'], { home: true, also: ['obliqui'] }),
+  E('Seated_Dumbbell_Twist', 'Twist seduto con manubrio', 'addome', 'core', { addome: 1 }, 'Dumbbell_Wood_Chop', 'manubri', [
+    'Seduto sulla sedia, schiena dritta e staccata dallo schienale, manubrio al petto con due mani.',
+    'Ruota il busto a destra, torna al centro, poi a sinistra.',
+    'Una rotazione per lato = una ripetizione.',
+    'Movimento lento: le foto mostrano un bilanciere sulle spalle, va bene anche così.'], { home: true, also: ['obliqui'] }),
+  E('Standing_Knee_Raise', 'Marcia con ginocchio alto', 'addome', 'bw', { addome: 1 }, 'Seated_Leg_Tucks', 'corpo', [
+    'In piedi, schiena dritta, mani sui fianchi o appoggiate a una sedia.',
+    'Porta un ginocchio verso il petto stringendo l’addome e arrotondando appena la schiena, poi l’altro.',
+    'Scendi lento. Un ginocchio per lato = una ripetizione.',
+    'Lento e contratto, non una corsa. Se il ginocchio destro dà fastidio, sali meno con quella gamba.'], { home: true, noImg: true }),
+  E('Stomach_Vacuum', 'Vacuum', 'addome', 'time', { addome: 1 }, 'Plank', 'corpo', [
+    'In piedi o seduto, schiena dritta, mani sui fianchi.',
+    'Butta fuori tutta l’aria e tira la pancia dentro verso la colonna, come per allacciare dei pantaloni stretti.',
+    'Tieni 15–20 secondi respirando piano, poi rilascia.',
+    'Lavora il trasverso, il muscolo profondo che tiene la pancia piatta.'], { home: true }),
   E('Seated_Dumbbell_Palms-Up_Wrist_Curl', 'Flessioni del polso', 'avambracci', 'core', { avambracci: 1 }, 'Seated_Dumbbell_Palms-Down_Wrist_Curl', 'manubri', [
     'Seduto sulla sedia, avambracci appoggiati sulle cosce, polsi appena oltre le ginocchia, palmi verso l’alto.',
     'Lascia scendere il manubrio piegando il polso, anche facendolo rotolare un po’ verso le dita.',
@@ -606,7 +642,8 @@ export const HOME_PLAN = {
   tricipiti:   { Standing_Dumbbell_Triceps_Extension: 3, Tricep_Dumbbell_Kickback: 2, 'Push-Ups_-_Close_Triceps_Position': 1 },
   schiena:     { 'One-Arm_Dumbbell_Row': 3 },
   posteriori:  { Reverse_Flyes: 3 },
-  addome:      { Crunches: 3, Reverse_Crunch: 2, Dead_Bug: 2, Plank: 1 },
+  // senza sdraiarsi a terra (Giabba 13/12): le versioni a terra restano nel catalogo, a "mai"
+  addome:      { Seated_Leg_Tucks: 3, Dumbbell_Wood_Chop: 2, Dumbbell_Side_Bend: 2, Seated_Dumbbell_Twist: 2, 'Seated_Flat_Bench_Leg_Pull-In': 1, Standing_Knee_Raise: 1, Stomach_Vacuum: 1 },
   quadricipiti:{ Goblet_Squat: 3 },
   femorali:    { 'Stiff-Legged_Dumbbell_Deadlift': 3 },
   glutei:      { Butt_Lift_Bridge: 3 },
@@ -614,6 +651,7 @@ export const HOME_PLAN = {
   avambracci:  { 'Seated_Dumbbell_Palms-Up_Wrist_Curl': 3, 'Seated_Dumbbell_Palms-Down_Wrist_Curl': 2 },
 };
 for (const m of Object.keys(HOME_PLAN)) for (const id of Object.keys(HOME_PLAN[m])) EX[id].home = true;
+for (const id of ['Crunches', 'Reverse_Crunch', 'Dead_Bug', 'Plank']) EX[id].home = true;   // a terra: sceglibili in Piano → A casa
 
 // Macchine che fanno più esercizi sulla stessa postazione (utile per le superserie)
 const STATIONS = { Butterfly: 'pecdeck', Pec_Deck_Pads: 'pecdeck', Reverse_Machine_Flyes: 'pecdeck', Leg_Press: 'legpress', Calf_Press_On_The_Leg_Press_Machine: 'legpress' };
