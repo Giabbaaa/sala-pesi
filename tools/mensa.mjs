@@ -34,7 +34,31 @@ function parseDish(html) {
   }
   // a volte il sito dà le calorie della porzione ("460 kcal 1942 kj"): più affidabili della stima
   const kcal = +(text.match(/(\d{2,4})\s*kcal\s*\d+\s*kj/i)?.[1] || 0);
-  return { desc, portion, ing, kcal };
+  // La tabella degli ingredienti nella pagina vale più della descrizione nei meta, che può essere di una ricetta vecchia
+  // (16/12: riso cantonese con 120 g di mazzancolle nei meta, 70 g nella tabella che Giabba vede)
+  const page = readTable(html);
+  if (page.ing.length) return { desc, portion: page.portion || portion, ing: page.ing, kcal, from: 'tabella' };
+  return { desc, portion, ing, kcal, from: 'descrizione' };
+}
+
+// Righe della tabella "INGREDIENTI (GRAMMATURA ALIMENTI CRUDI)": nome e grammi per riga. Le righe senza grammi
+// (es. "UOVA" sotto "FRITTATA : 60 g") sono il dettaglio della riga sopra e non contano.
+function readTable(html) {
+  const body = html.slice(html.search(/<body/i) + 1);
+  const at = body.search(/GRAMMATURA ALIMENTI CRUDI/i), ing = [];
+  if (at < 0) return { ing };
+  const start = body.lastIndexOf('<table', at);
+  const end = body.indexOf('</table>', at);
+  if (start < 0 || end < 0) return { ing };
+  for (const [row] of body.slice(start, end).matchAll(/<tr[\s\S]*?<\/tr>/gi)) {
+    const t = decode(row.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const mm = t.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*g\b/i);
+    if (!mm) continue;
+    const name = mm[1].replace(/^[\s.:;,]+|[\s.:;,]+$/g, '').trim();
+    if (name && !/GRAMMATURA/i.test(name)) ing.push({ name, g: +mm[2].replace(',', '.') });
+  }
+  const portion = +(decode(body.slice(end, end + 3000).replace(/<[^>]+>/g, ' ')).match(/Porzione da\s*([\d.,]+)\s*g/i)?.[1] || '0').replace(',', '.');
+  return { ing, portion };
 }
 
 // node tools/mensa.mjs --ricalcola: rifà le stime dei piatti già letti (dopo una correzione della tabella), senza leggere il sito
@@ -67,6 +91,7 @@ for (const [, href, id, name, price] of cards) {
   const e = estimate(d.ing, d.desc);
   if (d.kcal) { e.kcal = d.kcal; e.kcalSite = true; }
   dishes.push({ id: +id, name: decode(name).trim(), price: decode(price).trim(), url: BASE + href, desc: d.desc, portion: d.portion, ...e, ing: d.ing });
+  console.log(decode(name).trim(), '· ingredienti dalla', d.from, '·', d.ing.map(x => x.name + ' ' + x.g).join(', '));
 }
 const out = { source: MENU, dishes };
 const file = new URL('../mensa.json', import.meta.url);
