@@ -116,7 +116,8 @@ export function dayMenu(state, day, target, mensaMenu, over = {}) {
   // Pranzo: quello scelto; se non c'è, si fanno i conti con il consigliato e la scheda mostra "Scegli"
   let pranzo = null;
   if (pick.pranzo?.startsWith('m:')) {
-    const d = (pick.dish && 'm:' + pick.dish.id === pick.pranzo) ? pick.dish : menu?.dishes.find(x => 'm:' + x.id === pick.pranzo);
+    // i valori del menu di quella settimana, se c'è ancora (le stime possono essere state corrette); se no la copia salvata con la scelta
+    const d = menu?.dishes.find(x => 'm:' + x.id === pick.pranzo) || ((pick.dish && 'm:' + pick.dish.id === pick.pranzo) ? pick.dish : null);
     if (d) pranzo = mensaMeal(d, { chosen: true });
   } else if (pick.pranzo) {
     const p = PRANZI.find(x => x.id === pick.pranzo);

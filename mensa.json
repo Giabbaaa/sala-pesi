@@ -8,13 +8,11 @@
    "url": "https://www.nutreetionlab.com/it/piatti/wrap-americano/pr-2519",
    "desc": "TORTILLAS DI FRUMENTO con insalata iceberg, polpette tritate, ALPIGIANA, MAIONESE, cipolla crispy.",
    "portion": 330,
-   "kcal": 590,
-   "p": 13,
-   "c": 57,
-   "f": 33,
-   "unknown": [
-    "Polpette tritate"
-   ],
+   "kcal": 790,
+   "p": 28,
+   "c": 59,
+   "f": 48,
+   "unknown": [],
    "ok": true,
    "ing": [
     {
@@ -50,12 +48,13 @@
    "url": "https://www.nutreetionlab.com/it/piatti/tonno-cous-cous-e-zucca/pr-2670",
    "desc": "TONNO scottato con SEMI DI SESAMO BIANCHI su letto di COUS COUS, zucca al forno con olio Evo e un pizzico di sale.",
    "portion": 350,
-   "kcal": 420,
+   "kcal": 510,
    "p": 35,
    "c": 59,
-   "f": 4,
+   "f": 14,
    "unknown": [],
    "ok": true,
+   "oil": 10,
    "ing": [
     {
      "name": "Zucca al forno",
@@ -118,12 +117,13 @@
    "url": "https://www.nutreetionlab.com/it/piatti/riso-alla-cantonese-con-mazzancolle/pr-2457",
    "desc": "Fragrante riso basmati saltato in padella con piselli, MAZZANCOLLE, julienne di FRITTATA, porri al forno e salsa di SOIA.",
    "portion": 395,
-   "kcal": 570,
-   "p": 40,
-   "c": 84,
-   "f": 8,
+   "kcal": 620,
+   "p": 34,
+   "c": 89,
+   "f": 17,
    "unknown": [],
    "ok": true,
+   "oil": 10,
    "ing": [
     {
      "name": "MAZZANCOLLE",
@@ -173,12 +173,13 @@
    "url": "https://www.nutreetionlab.com/it/piatti/mezzi-rigatoni-alla-norma-copia/pr-2356",
    "desc": "MEZZI RIGATONI saltati con crema di melanzane(pomodoracci secchi, olio Evo, acqua, maggiorana) FETA sbriciolata e cubetti di melanzane, acqua, sale.",
    "portion": 392,
-   "kcal": 570,
+   "kcal": 660,
    "p": 20,
    "c": 101,
-   "f": 10,
+   "f": 20,
    "unknown": [],
    "ok": true,
+   "oil": 10,
    "ing": [
     {
      "name": "MEZZI RIGATONI",
@@ -209,12 +210,11 @@
    "url": "https://www.nutreetionlab.com/it/piatti/guancialino-con-polenta/pr-2668",
    "desc": "Tipico prodotto della cucina Reggiana cotto a bassa temperaturacon verdure e aromi stufati. Il tutto servito su polenta passata al forno.",
    "portion": 400,
-   "kcal": 590,
-   "p": 43,
-   "c": 67,
-   "f": 17,
+   "kcal": 700,
+   "p": 37,
+   "c": 85,
+   "f": 23,
    "unknown": [
-    "Polenta stick",
     "Salsa"
    ],
    "ok": true,
@@ -252,14 +252,13 @@
    "url": "https://www.nutreetionlab.com/it/piatti/gnocchi-gustosi-allo-zafferano/pr-2562",
    "desc": "Gnocchi di patate saltati con ragu' di carne.",
    "portion": 400,
-   "kcal": 690,
+   "kcal": 780,
    "p": 21,
-   "c": 85,
-   "f": 29,
-   "unknown": [
-    "Zafferano"
-   ],
+   "c": 84,
+   "f": 39,
+   "unknown": [],
    "ok": true,
+   "oil": 10,
    "ing": [
     {
      "name": "Gnocchi di patate",
@@ -290,13 +289,11 @@
    "url": "https://www.nutreetionlab.com/it/piatti/burger-vegetali-e-fagioli/pr-2541",
    "desc": "Burger vegetali contornati da riso basmati e fagioli borlotti.",
    "portion": 400,
-   "kcal": 190,
-   "p": 9,
-   "c": 32,
-   "f": 3,
-   "unknown": [
-    "Burger vegetali"
-   ],
+   "kcal": 740,
+   "p": 22,
+   "c": 129,
+   "f": 17,
+   "unknown": [],
    "ok": true,
    "ing": [
     {
