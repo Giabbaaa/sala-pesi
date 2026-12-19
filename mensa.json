@@ -2,346 +2,332 @@
  "source": "https://www.nutreetionlab.com/it/piatti/ca-326",
  "dishes": [
   {
-   "id": 2519,
-   "name": "Wrap Americano",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/wrap-americano/pr-2519",
-   "desc": "TORTILLAS DI FRUMENTO con insalata iceberg, polpette tritate, ALPIGIANA, MAIONESE, cipolla crispy.",
+   "id": 2671,
+   "name": "Treccia Salmone e Avocado",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/treccia-salmone-e-avocado/pr-2671",
+   "desc": "TRECCIA con insalata valeriana, SALMONE affumicato, avocado e FORMAGGIO tipo FONTINA.",
    "portion": 300,
-   "kcal": 790,
-   "p": 28,
+   "kcal": 680,
+   "p": 42,
    "c": 59,
-   "f": 48,
+   "f": 31,
    "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "TORTILLAS DI FRUMENTO",
-     "g": 90
+     "name": "TRECCIA",
+     "g": 100
     },
     {
-     "name": "Polpette",
-     "g": 120
+     "name": "SALMONE affumicato",
+     "g": 70
     },
     {
-     "name": "Insalata iceberg",
+     "name": "Valeriana",
      "g": 40
     },
     {
-     "name": "ALPIGIANA",
-     "g": 40
-    },
-    {
-     "name": "MAIONESE",
+     "name": "Avocado",
      "g": 20
     },
     {
-     "name": "Cipolla crispy",
-     "g": 10
-    }
-   ]
-  },
-  {
-   "id": 2670,
-   "name": "Tonno, Cous cous e Zucca",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/tonno-cous-cous-e-zucca/pr-2670",
-   "desc": "TONNO scottato con SEMI DI SESAMO BIANCHI su letto di COUS COUS, zucca al forno con olio Evo e un pizzico di sale.",
-   "portion": 350,
-   "kcal": 510,
-   "p": 35,
-   "c": 59,
-   "f": 14,
-   "unknown": [],
-   "ok": true,
-   "oil": 10,
-   "ing": [
-    {
-     "name": "Zucca al forno",
-     "g": 140
-    },
-    {
-     "name": "TONNO",
-     "g": 100
-    },
-    {
-     "name": "COUS COUS",
+     "name": "FORMAGGIO tipo FONTINA",
      "g": 70
     }
    ]
   },
   {
-   "id": 2280,
-   "name": "Salmone con Mandorle",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/salmone-con-mandorle-tostate/pr-2280",
-   "desc": "Trancio di salmone",
-   "portion": 350,
-   "kcal": 570,
-   "p": 34,
-   "c": 60,
-   "f": 23,
-   "unknown": [],
+   "id": 2555,
+   "name": "Roast Beef e Gratin",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/roast-beef-e-gratin/pr-2555",
+   "desc": "Gratin di patate con PANNA e FORMAGGIO EMMENTAL, accompagnato da roast beef e pomodori al forno conditi con origano e una salsa delicata composta da SENAPE, MAIONESE, GRANINI DI SESAPE (servita a parte).",
+   "portion": 300,
+   "kcal": 170,
+   "p": 6,
+   "c": 33,
+   "f": 2,
+   "unknown": [
+    "Roast beef",
+    "Salsa delicata (a parte)"
+   ],
    "ok": true,
    "ing": [
     {
-     "name": "SALMONE",
+     "name": "Gratin di patate",
      "g": 120
     },
     {
-     "name": "Riso venere",
-     "g": 70
-    },
-    {
-     "name": "Broccoli",
-     "g": 65
-    },
-    {
-     "name": "FORMAGGIO SPALMABILE",
-     "g": 12
-    },
-    {
-     "name": "MANDORLE TOSTATE",
-     "g": 10
-    }
-   ]
-  },
-  {
-   "id": 2457,
-   "name": "Riso alla Cantonese con Mazzancolle",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/riso-alla-cantonese-con-mazzancolle/pr-2457",
-   "desc": "Fragrante riso basmati saltato in padella con piselli, MAZZANCOLLE, julienne di FRITTATA, porri al forno e salsa di SOIA.",
-   "portion": 350,
-   "kcal": 560,
-   "p": 27,
-   "c": 80,
-   "f": 16,
-   "unknown": [],
-   "ok": true,
-   "oil": 10,
-   "ing": [
-    {
-     "name": "MAZZANCOLLE",
-     "g": 70
-    },
-    {
-     "name": "Riso basmati",
-     "g": 80
-    },
-    {
-     "name": "Piselli",
-     "g": 80
-    },
-    {
-     "name": "FRITTATA",
-     "g": 60
-    },
-    {
-     "name": "Porri",
-     "g": 15
-    }
-   ]
-  },
-  {
-   "id": 2406,
-   "name": "Orecchiette con Polpo",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/orecchiette-con-polpo-alla-griglia/pr-2406",
-   "desc": "Gustose ORECCHIETTE mantecate con POLPO brasato alla marinara (passata di pomodoro, cipolla, aglio macinato, basilico, prezzemolo, peperoncino macinato, olio EVO) e successivamente scottato. ORECCHIETTE creamed with",
-   "portion": 350,
-   "kcal": 610,
-   "p": 27,
-   "c": 93,
-   "f": 13,
-   "unknown": [],
-   "ok": true,
-   "oil": 10,
-   "ing": [
-    {
-     "name": "POLPO",
+     "name": "Roast beef",
      "g": 100
     },
     {
-     "name": "ORECCHIETTE",
-     "g": 125
+     "name": "Pomodori al forno con origano",
+     "g": 100
     },
     {
-     "name": "Passata di pomodoro",
-     "g": 30
+     "name": "Salsa delicata (a parte)",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": 2594,
+   "name": "Quinoa e Bulgur",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/quinoa-e-bulgur/pr-2594",
+   "desc": "",
+   "portion": 350,
+   "kcal": 470,
+   "p": 18,
+   "c": 84,
+   "f": 7,
+   "unknown": [],
+   "ok": true,
+   "ing": [
+    {
+     "name": "Quinoa rossa",
+     "g": 50
     },
     {
-     "name": "Cipolla",
+     "name": "BULGUR",
+     "g": 50
+    },
+    {
+     "name": "Zucchine",
+     "g": 90
+    },
+    {
+     "name": "Peperoni rossi e gialli",
+     "g": 80
+    },
+    {
+     "name": "Ceci",
+     "g": 50
+    },
+    {
+     "name": "Olive nere",
      "g": 10
     }
    ]
   },
   {
-   "id": 2356,
-   "name": "Mezzi Rigatoni alla Norma",
+   "id": 2501,
+   "name": "Polpette Tricolore Vegetariane",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/mezzi-rigatoni-alla-norma-copia/pr-2356",
-   "desc": "MEZZI RIGATONI saltati con crema di melanzane(pomodoracci secchi, olio Evo, acqua, maggiorana) FETA sbriciolata e cubetti di melanzane, acqua, sale.",
-   "portion": 350,
-   "kcal": 700,
+   "url": "https://www.nutreetionlab.com/it/piatti/polpette-tricolore-vegane/pr-2501",
+   "desc": "Insalata di spinacino fresco e zucchine crude con polpette tricolore ( cotti in forno )e una corroborante MAIONESE aromatizzata con pomodori secchi.",
+   "portion": 300,
+   "kcal": 420,
    "p": 21,
-   "c": 106,
-   "f": 22,
+   "c": 14,
+   "f": 30,
+   "unknown": [],
+   "ok": true,
+   "ing": [
+    {
+     "name": "Polpette vegetariane",
+     "g": 120
+    },
+    {
+     "name": "Zucchine crude",
+     "g": 120
+    },
+    {
+     "name": "Spinacino",
+     "g": 40
+    },
+    {
+     "name": "MAIONESE con pomodori secchi",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": 2300,
+   "name": "Pollo al Curry",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/pollo-al-curry/pr-2300",
+   "desc": "Bocconcini di petto di pollo al curry(sale, olio Evo, curry) con verdure spadellate(zucchine, melanzane, cipolla) e anacardi, sale.",
+   "portion": 350,
+   "kcal": 420,
+   "p": 44,
+   "c": 16,
+   "f": 20,
    "unknown": [],
    "ok": true,
    "oil": 10,
    "ing": [
     {
-     "name": "MEZZI RIGATONI",
-     "g": 125
+     "name": "Pollo",
+     "g": 180
+    },
+    {
+     "name": "Zucchine",
+     "g": 100
     },
     {
      "name": "Melanzane",
      "g": 100
     },
     {
-     "name": "Pomodori secchi",
+     "name": "Cipolla",
      "g": 40
     },
     {
-     "name": "FETA",
-     "g": 20
-    }
-   ]
-  },
-  {
-   "id": 2668,
-   "name": "Guancialino con Polenta",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/guancialino-con-polenta/pr-2668",
-   "desc": "Tipico prodotto della cucina Reggiana cotto a bassa temperaturacon verdure e aromi stufati. Il tutto servito su polenta passata al forno.",
-   "portion": 350,
-   "kcal": 440,
-   "p": 28,
-   "c": 34,
-   "f": 20,
-   "unknown": [
-    "Salsa"
-   ],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Guancialino di maiale",
-     "g": 140
-    },
-    {
-     "name": "Polenta stick",
-     "g": 180
-    },
-    {
-     "name": "Salsa",
-     "g": 50
-    }
-   ]
-  },
-  {
-   "id": 2562,
-   "name": "Gnocchi gustosi allo Zafferano",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/gnocchi-gustosi-allo-zafferano/pr-2562",
-   "desc": "Gnocchi di patate saltati con ragu' di carne.",
-   "portion": 400,
-   "kcal": 780,
-   "p": 21,
-   "c": 84,
-   "f": 39,
-   "unknown": [],
-   "ok": true,
-   "oil": 10,
-   "ing": [
-    {
-     "name": "GNOCCHI di patate",
-     "g": 250
-    },
-    {
-     "name": "Zucchine",
-     "g": 50
-    },
-    {
-     "name": "Pancetta",
-     "g": 50
-    },
-    {
-     "name": "PARMIGIANO",
-     "g": 20
-    },
-    {
-     "name": "Zafferano",
+     "name": "ANACARDI",
      "g": 10
     }
    ]
   },
   {
-   "id": 2541,
-   "name": "Burger Vegetali e Zucchine",
+   "id": 1262,
+   "name": "Penne con Cavolo Nero e Salsiccia",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/burger-vegetali-e-fagioli/pr-2541",
-   "desc": "Burger vegetali contornati da riso basmati e fagioli borlotti.",
-   "portion": 400,
+   "url": "https://www.nutreetionlab.com/it/piatti/penne-con-cavolo-nero/pr-1262",
+   "desc": "Penne integrali con cavolo nero, salsiccia fresca, timo profumato, acqua e sale.",
+   "portion": 350,
    "kcal": 700,
-   "p": 19,
-   "c": 122,
-   "f": 17,
+   "p": 28,
+   "c": 96,
+   "f": 21,
    "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "Burger vegetali",
-     "g": 200
+     "name": "PENNE",
+     "g": 125
     },
     {
-     "name": "Riso basmati",
+     "name": "Cavolo nero",
+     "g": 105
+    },
+    {
+     "name": "Salsiccia",
+     "g": 75
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Noodles con Gamberi",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/pr-12",
+   "desc": "NOODLES con MAZZANCOLLE al vapore, zucchine e carote saltate in padella con olio Evo, salsa di SOIA e julienne di FRITTATA.",
+   "portion": 400,
+   "kcal": 360,
+   "p": 26,
+   "c": 22,
+   "f": 19,
+   "unknown": [
+    "NOODLES"
+   ],
+   "ok": true,
+   "oil": 10,
+   "ing": [
+    {
+     "name": "NOODLES",
+     "g": 160
+    },
+    {
+     "name": "MAZZANCOLLE",
      "g": 100
     },
     {
      "name": "Zucchine",
+     "g": 80
+    },
+    {
+     "name": "Carote",
+     "g": 60
+    },
+    {
+     "name": "FRITTATA",
      "g": 60
     }
    ]
   },
   {
-   "id": 1041,
-   "name": "Bufala e Insalata Mista",
+   "id": 2421,
+   "name": "Maltagliati con Fagioli",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/pr-1041",
-   "desc": "Prosciutto crudo 30 mesi servito su letto di rucola con burrata, pomodorini ciliegini e crostini BIO semi integrali ai semi misti.Consumare entro 3 gg",
-   "portion": 320,
-   "kcal": 430,
-   "p": 22,
-   "c": 26,
-   "f": 27,
+   "url": "https://www.nutreetionlab.com/it/piatti/maltagliati-con-fagioli/pr-2421",
+   "desc": "Zuppa tradizionale di fagioli cotta lentamente con cipolla non soffritta, salsa di pomodoro, patate al vapore e BRODO VEGETALE. MALTAGLIATI, olio Evo e GRANA.",
+   "portion": 450,
+   "kcal": 300,
+   "p": 12,
+   "c": 32,
+   "f": 14,
+   "unknown": [
+    "MALTAGLIATI"
+   ],
+   "ok": true,
+   "ing": [
+    {
+     "name": "Patate",
+     "g": 80
+    },
+    {
+     "name": "Fagioli",
+     "g": 70
+    },
+    {
+     "name": "MALTAGLIATI",
+     "g": 50
+    },
+    {
+     "name": "BRODO VEGETALE",
+     "g": 100
+    },
+    {
+     "name": "Cipolla",
+     "g": 20
+    },
+    {
+     "name": "Salsa di pomodoro",
+     "g": 10
+    },
+    {
+     "name": "GRANA",
+     "g": 10
+    },
+    {
+     "name": "Olio Evo",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": 1181,
+   "name": "Basmati e Salmone",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/riso-basmati-e-salmone/pr-1181",
+   "desc": "",
+   "portion": 350,
+   "kcal": 480,
+   "p": 30,
+   "c": 64,
+   "f": 14,
    "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "MOZZARELLA DI BUFALA",
-     "g": 100
+     "name": "Cavolfiore",
+     "g": 130
     },
     {
-     "name": "Carote",
-     "g": 80
+     "name": "SALMONE",
+     "g": 120
     },
     {
-     "name": "Pomodorini ciliegini rossi",
-     "g": 80
-    },
-    {
-     "name": "Rucola",
-     "g": 40
-    },
-    {
-     "name": "CROSTINI AL SESAMO",
-     "g": 20
+     "name": "Riso Basmati",
+     "g": 70
     }
    ]
   }
  ],
- "updated": "2026-12-16T21:07:16.908Z",
- "checked": "2026-12-16T21:07:16.908Z",
- "week": "2026-12-14"
+ "updated": "2026-12-19T12:59:10.094Z",
+ "checked": "2026-12-19T12:59:10.094Z",
+ "week": "2026-12-21"
 }
