@@ -20,11 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # libreria di Anthropic per la stima con Claude (si usa solo se c'è il secret ANTHROPIC_API_KEY)
-      - run: npm install --no-save --no-package-lock --no-audit --no-fund @anthropic-ai/sdk
       - run: node tools/mensa.mjs
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Salva il menu
         run: |
           git config user.name "menu-mensa"

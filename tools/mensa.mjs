@@ -4,7 +4,7 @@
 // La tabella degli alimenti e la stima stanno in tools/mensa-foods.mjs.
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { estimate } from './mensa-foods.mjs';
-import { aiEstimates } from './mensa-ai.mjs';
+import { keepAi, applyAi, needsAi } from './mensa-ai.mjs';
 
 const BASE = 'https://www.nutreetionlab.com';
 const MENU = BASE + '/it/piatti/ca-326';
@@ -62,6 +62,20 @@ function readTable(html) {
   return { ing, portion };
 }
 
+// node tools/mensa.mjs --da-stimare: elenca (JSON) i piatti senza stima di Claude
+// node tools/mensa.mjs --applica stime.json [modello]: mette in mensa.json le stime di Claude
+if (process.argv.includes('--da-stimare') || process.argv.includes('--applica')) {
+  const file = new URL('../mensa.json', import.meta.url), m = JSON.parse(readFileSync(file, 'utf8'));
+  if (process.argv.includes('--da-stimare')) {
+    console.log(JSON.stringify({ week: m.week, dishes: m.dishes.filter(needsAi).map(({ id, name, desc, portion, ing, kcal, p, c, f }) => ({ id, name, desc, portion, ing, tabella: { kcal, p, c, f } })) }, null, 1));
+  } else {
+    const i = process.argv.indexOf('--applica'), stime = JSON.parse(readFileSync(process.argv[i + 1], 'utf8'));
+    const done = applyAi(m, stime, process.argv[i + 2] || 'claude');
+    writeFileSync(file, JSON.stringify(m, null, 1) + '\n');
+    console.log(done.length ? done.join('\n') : 'Nessuna stima applicata');
+  }
+  process.exit(0);
+}
 // node tools/mensa.mjs --ricalcola: rifà le stime dei piatti già letti (dopo una correzione della tabella), senza leggere il sito
 if (process.argv.includes('--ricalcola')) {
   const file = new URL('../mensa.json', import.meta.url), m = JSON.parse(readFileSync(file, 'utf8'));
@@ -99,8 +113,10 @@ for (const [, href, id, name, price] of cards) {
 const out = { source: MENU, dishes };
 const file = new URL('../mensa.json', import.meta.url);
 const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
-await aiEstimates(dishes, old);   // con la chiave: kcal e macro da Claude, la tabella resta in "tab"
-const same = old && JSON.stringify(old.dishes) === JSON.stringify(dishes);
+keepAi(dishes, old);   // i piatti invariati tengono la stima di Claude (vedi tools/mensa-ai.mjs)
+// confronto che non dipende dall'ordine delle chiavi (le stime di Claude si aggiungono in ordine diverso)
+const canon = v => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canon(v[k])])) : v;
+const same = old && JSON.stringify(canon(old.dishes)) === JSON.stringify(canon(dishes));
 out.updated = same ? old.updated : new Date().toISOString();
 out.checked = new Date().toISOString();   // l'app mostra il menu solo se letto da poco
 // La settimana del menu (il suo lunedì, ora italiana). Il sito cambia menu già il sabato:
