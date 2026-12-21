@@ -4,6 +4,7 @@
 // La tabella degli alimenti e la stima stanno in tools/mensa-foods.mjs.
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { estimate } from './mensa-foods.mjs';
+import { aiEstimates } from './mensa-ai.mjs';
 
 const BASE = 'https://www.nutreetionlab.com';
 const MENU = BASE + '/it/piatti/ca-326';
@@ -67,6 +68,8 @@ if (process.argv.includes('--ricalcola')) {
   m.dishes = m.dishes.map(d => {
     const { oil, kcalSite, ...rest } = d, e = estimate(d.ing, d.desc);
     if (kcalSite) { e.kcal = d.kcal; e.kcalSite = true; }
+    // stima di Claude: resta quella, si aggiorna solo la stima della tabella accanto
+    if (d.ai) { const { kcal, p, c, f, unknown, oil: o } = e; return { ...d, unknown, tab: { kcal, p, c, f } }; }
     const { ing, ...dish } = { ...rest, ...e };
     return { ...dish, ing };
   });
@@ -96,6 +99,7 @@ for (const [, href, id, name, price] of cards) {
 const out = { source: MENU, dishes };
 const file = new URL('../mensa.json', import.meta.url);
 const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+await aiEstimates(dishes, old);   // con la chiave: kcal e macro da Claude, la tabella resta in "tab"
 const same = old && JSON.stringify(old.dishes) === JSON.stringify(dishes);
 out.updated = same ? old.updated : new Date().toISOString();
 out.checked = new Date().toISOString();   // l'app mostra il menu solo se letto da poco
