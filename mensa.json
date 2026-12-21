@@ -44,14 +44,11 @@
    "url": "https://www.nutreetionlab.com/it/piatti/roast-beef-e-gratin/pr-2555",
    "desc": "Gratin di patate con PANNA e FORMAGGIO EMMENTAL, accompagnato da roast beef e pomodori al forno conditi con origano e una salsa delicata composta da SENAPE, MAIONESE, GRANINI DI SESAPE (servita a parte).",
    "portion": 300,
-   "kcal": 170,
-   "p": 6,
-   "c": 33,
-   "f": 2,
-   "unknown": [
-    "Roast beef",
-    "Salsa delicata (a parte)"
-   ],
+   "kcal": 380,
+   "p": 29,
+   "c": 20,
+   "f": 22,
+   "unknown": [],
    "ok": true,
    "ing": [
     {
@@ -119,10 +116,10 @@
    "url": "https://www.nutreetionlab.com/it/piatti/polpette-tricolore-vegane/pr-2501",
    "desc": "Insalata di spinacino fresco e zucchine crude con polpette tricolore ( cotti in forno )e una corroborante MAIONESE aromatizzata con pomodori secchi.",
    "portion": 300,
-   "kcal": 420,
-   "p": 21,
-   "c": 14,
-   "f": 30,
+   "kcal": 390,
+   "p": 13,
+   "c": 26,
+   "f": 27,
    "unknown": [],
    "ok": true,
    "ing": [
@@ -216,13 +213,11 @@
    "url": "https://www.nutreetionlab.com/it/piatti/pr-12",
    "desc": "NOODLES con MAZZANCOLLE al vapore, zucchine e carote saltate in padella con olio Evo, salsa di SOIA e julienne di FRITTATA.",
    "portion": 400,
-   "kcal": 360,
-   "p": 26,
-   "c": 22,
-   "f": 19,
-   "unknown": [
-    "NOODLES"
-   ],
+   "kcal": 520,
+   "p": 31,
+   "c": 59,
+   "f": 18,
+   "unknown": [],
    "ok": true,
    "oil": 10,
    "ing": [
@@ -255,13 +250,11 @@
    "url": "https://www.nutreetionlab.com/it/piatti/maltagliati-con-fagioli/pr-2421",
    "desc": "Zuppa tradizionale di fagioli cotta lentamente con cipolla non soffritta, salsa di pomodoro, patate al vapore e BRODO VEGETALE. MALTAGLIATI, olio Evo e GRANA.",
    "portion": 450,
-   "kcal": 300,
-   "p": 12,
-   "c": 32,
-   "f": 14,
-   "unknown": [
-    "MALTAGLIATI"
-   ],
+   "kcal": 460,
+   "p": 17,
+   "c": 63,
+   "f": 15,
+   "unknown": [],
    "ok": true,
    "ing": [
     {

@@ -12,8 +12,8 @@ export const FOODS = [
   ['bresaola', 150, 32, 0, 2], ['prosciutto cotto', 140, 20, 1, 6], ['prosciutto crudo', 270, 26, 0, 18], ['prosciutto', 220, 24, 0, 13],
   ['speck', 300, 28, 0, 20], ['nduja', 500, 12, 1, 49], ['salame', 400, 25, 1, 33], ['salsiccia', 300, 15, 0, 26],
   ['pancetta', 450, 13, 0, 45], ['guanciale', 650, 9, 0, 69], ['guancialino', 190, 17, 0, 13], ['guancia', 190, 17, 0, 13], ['mortadella', 310, 15, 1, 28],
-  ['ragu', 150, 10, 4, 10], ['carne mista', 200, 19, 0, 13], ['macinato', 200, 19, 0, 13], ['hamburger di', 200, 19, 0, 13], ['polpett', 220, 15, 8, 14], ['burger vegetal', 180, 6, 20, 8],
-  ['manzo', 160, 21, 0, 8], ['vitello', 110, 21, 0, 3], ['bovino', 160, 21, 0, 8], ['maiale', 150, 21, 0, 7], ['lonza', 150, 21, 0, 7],
+  ['ragu', 150, 10, 4, 10], ['carne mista', 200, 19, 0, 13], ['macinato', 200, 19, 0, 13], ['hamburger di', 200, 19, 0, 13], ['polpett', 220, 15, 8, 14], ['polpette vegetarian', 200, 8, 18, 11], ['burger vegetal', 180, 6, 20, 8],
+  ['roast beef', 130, 23, 0.5, 4], ['roastbeef', 130, 23, 0.5, 4], ['manzo', 160, 21, 0, 8], ['vitello', 110, 21, 0, 3], ['bovino', 160, 21, 0, 8], ['maiale', 150, 21, 0, 7], ['lonza', 150, 21, 0, 7],
   ['agnello', 200, 19, 0, 14], ['tofu', 120, 13, 2, 7], ['seitan', 120, 25, 4, 2], ['tempeh', 190, 19, 9, 11],
   ['uov', 128, 12.4, 0.5, 8.7], ['frittat', 128, 12.4, 0.5, 8.7], ['albume', 50, 11, 0.7, 0.2],
   ['parmigiano', 390, 33, 0, 28], ['grana', 390, 33, 0, 28], ['pecorino', 390, 26, 0, 32], ['mozzarella di bufala', 288, 16.7, 0.4, 24.4], ['mozzarella', 250, 18, 2, 19],
@@ -25,7 +25,7 @@ export const FOODS = [
   ['piselli', 80, 5, 14, 0.4], ['edamame', 120, 11, 9, 5], ['hummus', 170, 8, 14, 10],
   ['pasta sfoglia', 280, 11, 50, 3], ['sfoglia', 280, 11, 50, 3], ['lasagn', 280, 11, 50, 3], ['tagliatelle', 280, 11, 50, 3],
   ['tortelli', 250, 10, 35, 8], ['tortellini', 300, 12, 40, 10], ['ravioli', 250, 10, 35, 8], ['cappelletti', 300, 12, 40, 10],
-  ['gnocchi', 150, 3, 33, 0.3], ['riso venere', 350, 8, 76, 2.5], ['riso', 332, 6.7, 80, 0.4], ['quinoa', 370, 14, 64, 6],
+  ['gnocchi', 150, 3, 33, 0.3], ['noodles', 150, 5, 30, 1], ['maltagliati', 370, 13, 70, 4], ['riso venere', 350, 8, 76, 2.5], ['riso', 332, 6.7, 80, 0.4], ['quinoa', 370, 14, 64, 6],
   ['farro', 340, 15, 67, 2.5], ['orzo', 350, 10, 73, 1.5], ['cous cous', 360, 12, 73, 1], ['couscous', 360, 12, 73, 1],
   ['bulgur', 340, 12, 69, 1.5], ['avena', 380, 13, 60, 7], ['pasta', 355, 12, 72, 1.5], ['caserecce', 355, 12, 72, 1.5],
   ['spaghetti', 355, 12, 72, 1.5], ['penne', 355, 12, 72, 1.5], ['fusilli', 355, 12, 72, 1.5], ['rigatoni', 355, 12, 72, 1.5],
@@ -34,7 +34,7 @@ export const FOODS = [
   ['panino al latte', 330, 9, 55, 8], ['crostini', 400, 11, 70, 8], ['grissini', 410, 12, 68, 10], ['piadina', 330, 8, 50, 10],
   ['focaccia', 300, 7, 45, 10], ['schiacciata', 300, 7, 45, 10], ['pan grattato', 350, 12, 70, 3], ['pangrattato', 350, 12, 70, 3], ['treccia', 330, 9, 55, 8],
   ['panino', 290, 9, 55, 4], ['pane', 270, 9, 55, 1.5], ['tortilla', 310, 8, 50, 8],
-  ['patate dolci', 86, 1.6, 20, 0.1], ['patat', 77, 2, 17, 0.1], ['mais', 86, 3, 19, 1.2], ['polenta', 80, 1.8, 17, 0.5],
+  ['gratin', 130, 4, 12, 8], ['patate dolci', 86, 1.6, 20, 0.1], ['patat', 77, 2, 17, 0.1], ['mais', 86, 3, 19, 1.2], ['polenta', 80, 1.8, 17, 0.5],
   ['zucca', 26, 1, 6, 0.1], ['spinac', 23, 3, 1, 0.4], ['zucchin', 17, 1.2, 3, 0.3], ['carot', 41, 1, 9, 0.2],
   ['cipoll', 40, 1, 9, 0.1], ['scalogno', 72, 2.5, 17, 0.1], ['pomodori secchi', 213, 5, 23, 14], ['pomodor', 18, 1, 4, 0.2],
   ['passata', 30, 1.5, 5, 0.2], ['cavol', 25, 1.3, 6, 0.1], ['verza', 25, 2, 5, 0.1], ['funghi', 22, 3, 3, 0.3], ['champignon', 22, 3, 3, 0.3],
@@ -45,7 +45,7 @@ export const FOODS = [
   ['guacamole', 160, 2, 9, 15], ['limone', 29, 1, 9, 0.3], ['arancia', 47, 0.9, 12, 0.1], ['mela', 52, 0.3, 14, 0.2],
   ['noci', 650, 15, 14, 65], ['mandorl', 580, 21, 22, 50], ['pinoli', 670, 14, 13, 68], ['sesamo', 570, 18, 23, 50],
   ['anacardi', 550, 18, 30, 44], ['pistacchi', 560, 20, 28, 45], ['nocciol', 630, 15, 17, 61], ['semi', 550, 20, 20, 45],
-  ['pesto', 450, 5, 6, 45], ['maionese', 700, 1, 1, 75], ['salsa di soia', 60, 8, 6, 0], ['salsa yogurt', 80, 4, 5, 5],
+  ['pesto', 450, 5, 6, 45], ['maionese', 700, 1, 1, 75], ['salsa delicata', 400, 2, 5, 42], ['senape', 66, 4, 6, 3], ['emmental', 380, 28, 0, 30], ['salsa di soia', 60, 8, 6, 0], ['salsa yogurt', 80, 4, 5, 5],
   ['olio', 900, 0, 0, 100], ['zucchero', 400, 0, 100, 0], ['miele', 300, 0, 80, 0], ['uvetta', 300, 3, 79, 0.5],
   ['brodo', 5, 0.5, 0.5, 0.1], ['acqua', 0, 0, 0, 0], ['aceto', 20, 0, 1, 0], ['curry', 0, 0, 0, 0], ['sale', 0, 0, 0, 0], ['zafferano', 0, 0, 0, 0], ['spezie', 0, 0, 0, 0],
 ];
@@ -79,6 +79,10 @@ export function estimate(ing, desc = '') {
     for (const { v, w } of ps) { const g = x.g * w / 100; k += v[1] * g; p += v[2] * g; c += v[3] * g; f += v[4] * g; }
   }
   const r = n => Math.round(n);
+  // Se un quarto o più del peso è fatto di ingredienti che la tabella non conosce, la stima sarebbe inventata
+  // (21/12: roast beef sconosciuto, il piatto risultava con 6 g di proteine): meglio "valori non disponibili".
+  const tot = ing.reduce((s, x) => s + x.g, 0), unk = ing.filter(x => unknown.includes(x.name)).reduce((s, x) => s + x.g, 0);
+  if (tot && unk / tot >= 0.25) return { kcal: 0, p: 0, c: 0, f: 0, unknown, ok: false };
   return { kcal: Math.round(k / 10) * 10, p: r(p), c: r(c), f: r(f), unknown, ok: ing.length > 0, ...(oil ? { oil: 10 } : {}) };
 }
 
