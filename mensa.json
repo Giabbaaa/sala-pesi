@@ -2,835 +2,248 @@
  "source": "https://www.nutreetionlab.com/it/piatti/ca-326",
  "dishes": [
   {
-   "id": 2671,
-   "name": "Treccia Salmone e Avocado",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/treccia-salmone-e-avocado/pr-2671",
-   "desc": "TRECCIA con insalata valeriana, SALMONE affumicato, avocado e FORMAGGIO tipo FONTINA.",
-   "portion": 300,
-   "kcal": 680,
-   "p": 45,
-   "c": 54,
-   "f": 31,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "TRECCIA",
-     "g": 100
-    },
-    {
-     "name": "SALMONE affumicato",
-     "g": 70
-    },
-    {
-     "name": "Valeriana",
-     "g": 40
-    },
-    {
-     "name": "Avocado",
-     "g": 20
-    },
-    {
-     "name": "FORMAGGIO tipo FONTINA",
-     "g": 70
-    }
-   ],
-   "ai": {
-    "sig": "[\"Treccia Salmone e Avocado\",\"TRECCIA con insalata valeriana, SALMONE affumicato, avocado e FORMAGGIO tipo FONTINA.\",300,[{\"name\":\"TRECCIA\",\"g\":100},{\"name\":\"SALMONE affumicato\",\"g\":70},{\"name\":\"Valeriana\",\"g\":40},{\"name\":\"Avocado\",\"g\":20},{\"name\":\"FORMAGGIO tipo FONTINA\",\"g\":70}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "Treccia trattata come pane morbido al latte; la fontina (70 g) porta quasi metà dei grassi.",
-    "ingredienti": [
-     {
-      "nome": "Treccia",
-      "g": 100,
-      "kcal": 300,
-      "p": 9,
-      "c": 52,
-      "f": 6
-     },
-     {
-      "nome": "Salmone affumicato",
-      "g": 70,
-      "kcal": 103,
-      "p": 18,
-      "c": 0,
-      "f": 3
-     },
-     {
-      "nome": "Valeriana",
-      "g": 40,
-      "kcal": 8,
-      "p": 1,
-      "c": 1,
-      "f": 0
-     },
-     {
-      "nome": "Avocado",
-      "g": 20,
-      "kcal": 32,
-      "p": 0,
-      "c": 1,
-      "f": 3
-     },
-     {
-      "nome": "Fontina",
-      "g": 70,
-      "kcal": 240,
-      "p": 17,
-      "c": 0,
-      "f": 19
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 680,
-    "p": 42,
-    "c": 59,
-    "f": 31
-   }
-  },
-  {
-   "id": 2555,
-   "name": "Roast Beef e Gratin",
+   "id": 2665,
+   "name": "Zuppa rustica di Legumi e Cereali",
    "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/roast-beef-e-gratin/pr-2555",
-   "desc": "Gratin di patate con PANNA e FORMAGGIO EMMENTAL, accompagnato da roast beef e pomodori al forno conditi con origano e una salsa delicata composta da SENAPE, MAIONESE, GRANINI DI SESAPE (servita a parte).",
-   "portion": 300,
-   "kcal": 440,
-   "p": 31,
-   "c": 19,
-   "f": 26,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Gratin di patate",
-     "g": 120
-    },
-    {
-     "name": "Roast beef",
-     "g": 100
-    },
-    {
-     "name": "Pomodori al forno con origano",
-     "g": 100
-    },
-    {
-     "name": "Salsa delicata (a parte)",
-     "g": 20
-    }
-   ],
-   "ai": {
-    "sig": "[\"Roast Beef e Gratin\",\"Gratin di patate con PANNA e FORMAGGIO EMMENTAL, accompagnato da roast beef e pomodori al forno conditi con origano e una salsa delicata composta da SENAPE, MAIONESE, GRANINI DI SESAPE (servita a parte).\",300,[{\"name\":\"Gratin di patate\",\"g\":120},{\"name\":\"Roast beef\",\"g\":100},{\"name\":\"Pomodori al forno con origano\",\"g\":100},{\"name\":\"Salsa delicata (a parte)\",\"g\":20}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "Roast beef come affettato cotto (24 g di proteine ogni 100 g); conto anche un filo d'olio sui pomodori e la salsa a parte (maionese e senape).",
-    "ingredienti": [
-     {
-      "nome": "Gratin di patate con panna ed emmental",
-      "g": 120,
-      "kcal": 168,
-      "p": 5,
-      "c": 14,
-      "f": 9
-     },
-     {
-      "nome": "Roast beef",
-      "g": 100,
-      "kcal": 130,
-      "p": 24,
-      "c": 0,
-      "f": 4
-     },
-     {
-      "nome": "Pomodori al forno (con olio)",
-      "g": 100,
-      "kcal": 50,
-      "p": 1,
-      "c": 4,
-      "f": 3
-     },
-     {
-      "nome": "Salsa delicata",
-      "g": 20,
-      "kcal": 90,
-      "p": 0,
-      "c": 1,
-      "f": 10
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 380,
-    "p": 29,
-    "c": 20,
-    "f": 22
-   }
-  },
-  {
-   "id": 2594,
-   "name": "Quinoa e Bulgur",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/quinoa-e-bulgur/pr-2594",
+   "url": "https://www.nutreetionlab.com/it/piatti/zuppa-rustica-di-legumi-e-cereali/pr-2665",
    "desc": "",
-   "portion": 350,
-   "kcal": 520,
-   "p": 19,
-   "c": 77,
-   "f": 13,
-   "unknown": [],
+   "portion": 400,
+   "kcal": 410,
+   "p": 20,
+   "c": 78,
+   "f": 4,
+   "unknown": [
+    "Fave"
+   ],
    "ok": true,
    "ing": [
     {
-     "name": "Quinoa rossa",
+     "name": "ORZO",
      "g": 50
     },
     {
-     "name": "BULGUR",
-     "g": 50
-    },
-    {
-     "name": "Zucchine",
-     "g": 90
-    },
-    {
-     "name": "Peperoni rossi e gialli",
-     "g": 80
+     "name": "Lenticchie",
+     "g": 70
     },
     {
      "name": "Ceci",
-     "g": 50
-    },
-    {
-     "name": "Olive nere",
-     "g": 10
-    }
-   ],
-   "ai": {
-    "sig": "[\"Quinoa e Bulgur\",\"\",350,[{\"name\":\"Quinoa rossa\",\"g\":50},{\"name\":\"BULGUR\",\"g\":50},{\"name\":\"Zucchine\",\"g\":90},{\"name\":\"Peperoni rossi e gialli\",\"g\":80},{\"name\":\"Ceci\",\"g\":50},{\"name\":\"Olive nere\",\"g\":10}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "Quinoa e bulgur a crudo, ceci già cotti; aggiungo 5 g d'olio di condimento, non indicato dal sito.",
-    "ingredienti": [
-     {
-      "nome": "Quinoa rossa",
-      "g": 50,
-      "kcal": 184,
-      "p": 7,
-      "c": 32,
-      "f": 3
-     },
-     {
-      "nome": "Bulgur",
-      "g": 50,
-      "kcal": 171,
-      "p": 6,
-      "c": 32,
-      "f": 1
-     },
-     {
-      "nome": "Zucchine",
-      "g": 90,
-      "kcal": 15,
-      "p": 1,
-      "c": 2,
-      "f": 0
-     },
-     {
-      "nome": "Peperoni",
-      "g": 80,
-      "kcal": 22,
-      "p": 1,
-      "c": 3,
-      "f": 0
-     },
-     {
-      "nome": "Ceci cotti",
-      "g": 50,
-      "kcal": 60,
-      "p": 4,
-      "c": 8,
-      "f": 1
-     },
-     {
-      "nome": "Olive nere",
-      "g": 10,
-      "kcal": 23,
-      "p": 0,
-      "c": 0,
-      "f": 3
-     },
-     {
-      "nome": "Olio (stimato)",
-      "g": 5,
-      "kcal": 45,
-      "p": 0,
-      "c": 0,
-      "f": 5
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 470,
-    "p": 18,
-    "c": 84,
-    "f": 7
-   }
-  },
-  {
-   "id": 2501,
-   "name": "Polpette Tricolore Vegetariane",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/polpette-tricolore-vegane/pr-2501",
-   "desc": "Insalata di spinacino fresco e zucchine crude con polpette tricolore ( cotti in forno )e una corroborante MAIONESE aromatizzata con pomodori secchi.",
-   "portion": 300,
-   "kcal": 380,
-   "p": 12,
-   "c": 27,
-   "f": 24,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Polpette vegetariane",
-     "g": 120
-    },
-    {
-     "name": "Zucchine crude",
-     "g": 120
-    },
-    {
-     "name": "Spinacino",
-     "g": 40
-    },
-    {
-     "name": "MAIONESE con pomodori secchi",
-     "g": 20
-    }
-   ],
-   "ai": {
-    "sig": "[\"Polpette Tricolore Vegetariane\",\"Insalata di spinacino fresco e zucchine crude con polpette tricolore ( cotti in forno )e una corroborante MAIONESE aromatizzata con pomodori secchi.\",300,[{\"name\":\"Polpette vegetariane\",\"g\":120},{\"name\":\"Zucchine crude\",\"g\":120},{\"name\":\"Spinacino\",\"g\":40},{\"name\":\"MAIONESE con pomodori secchi\",\"g\":20}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "Polpette vegetariane di verdure, legumi e pangrattato al forno: poche proteine. La maionese fa metà dei grassi.",
-    "ingredienti": [
-     {
-      "nome": "Polpette vegetariane",
-      "g": 120,
-      "kcal": 228,
-      "p": 8,
-      "c": 24,
-      "f": 11
-     },
-     {
-      "nome": "Zucchine crude",
-      "g": 120,
-      "kcal": 20,
-      "p": 2,
-      "c": 2,
-      "f": 0
-     },
-     {
-      "nome": "Spinacino",
-      "g": 40,
-      "kcal": 9,
-      "p": 1,
-      "c": 0,
-      "f": 0
-     },
-     {
-      "nome": "Maionese ai pomodori secchi",
-      "g": 20,
-      "kcal": 120,
-      "p": 0,
-      "c": 1,
-      "f": 13
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 390,
-    "p": 13,
-    "c": 26,
-    "f": 27
-   }
-  },
-  {
-   "id": 2300,
-   "name": "Pollo al Curry",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/pollo-al-curry/pr-2300",
-   "desc": "Bocconcini di petto di pollo al curry(sale, olio Evo, curry) con verdure spadellate(zucchine, melanzane, cipolla) e anacardi, sale.",
-   "portion": 350,
-   "kcal": 380,
-   "p": 47,
-   "c": 9,
-   "f": 16,
-   "unknown": [],
-   "ok": true,
-   "oil": 10,
-   "ing": [
-    {
-     "name": "Pollo",
-     "g": 180
-    },
-    {
-     "name": "Zucchine",
-     "g": 100
-    },
-    {
-     "name": "Melanzane",
-     "g": 100
-    },
-    {
-     "name": "Cipolla",
-     "g": 40
-    },
-    {
-     "name": "ANACARDI",
-     "g": 10
-    }
-   ],
-   "ai": {
-    "sig": "[\"Pollo al Curry\",\"Bocconcini di petto di pollo al curry(sale, olio Evo, curry) con verdure spadellate(zucchine, melanzane, cipolla) e anacardi, sale.\",350,[{\"name\":\"Pollo\",\"g\":180},{\"name\":\"Zucchine\",\"g\":100},{\"name\":\"Melanzane\",\"g\":100},{\"name\":\"Cipolla\",\"g\":40},{\"name\":\"ANACARDI\",\"g\":10}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "Petto di pollo (CREA 23 g di proteine ogni 100 g); conto 10 g d'olio tra pollo e verdure spadellate.",
-    "ingredienti": [
-     {
-      "nome": "Petto di pollo",
-      "g": 180,
-      "kcal": 180,
-      "p": 42,
-      "c": 0,
-      "f": 1
-     },
-     {
-      "nome": "Zucchine",
-      "g": 100,
-      "kcal": 16,
-      "p": 1,
-      "c": 1,
-      "f": 0
-     },
-     {
-      "nome": "Melanzane",
-      "g": 100,
-      "kcal": 18,
-      "p": 1,
-      "c": 3,
-      "f": 0
-     },
-     {
-      "nome": "Cipolla",
-      "g": 40,
-      "kcal": 11,
-      "p": 0,
-      "c": 2,
-      "f": 0
-     },
-     {
-      "nome": "Anacardi",
-      "g": 10,
-      "kcal": 60,
-      "p": 2,
-      "c": 3,
-      "f": 5
-     },
-     {
-      "nome": "Olio (stimato)",
-      "g": 10,
-      "kcal": 90,
-      "p": 0,
-      "c": 0,
-      "f": 10
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 420,
-    "p": 44,
-    "c": 16,
-    "f": 20
-   }
-  },
-  {
-   "id": 1262,
-   "name": "Penne con Cavolo Nero e Salsiccia",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/penne-con-cavolo-nero/pr-1262",
-   "desc": "Penne integrali con cavolo nero, salsiccia fresca, timo profumato, acqua e sale.",
-   "portion": 350,
-   "kcal": 670,
-   "p": 31,
-   "c": 88,
-   "f": 24,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "PENNE",
-     "g": 125
+     "g": 90
     },
     {
      "name": "Cavolo nero",
-     "g": 105
-    },
-    {
-     "name": "Salsiccia",
-     "g": 75
-    }
-   ],
-   "ai": {
-    "sig": "[\"Penne con Cavolo Nero e Salsiccia\",\"Penne integrali con cavolo nero, salsiccia fresca, timo profumato, acqua e sale.\",350,[{\"name\":\"PENNE\",\"g\":125},{\"name\":\"Cavolo nero\",\"g\":105},{\"name\":\"Salsiccia\",\"g\":75}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "Penne integrali a crudo; la salsiccia fresca porta quasi tutti i grassi. Niente olio indicato.",
-    "ingredienti": [
-     {
-      "nome": "Penne integrali",
-      "g": 125,
-      "kcal": 405,
-      "p": 17,
-      "c": 83,
-      "f": 3
-     },
-     {
-      "nome": "Cavolo nero",
-      "g": 105,
-      "kcal": 40,
-      "p": 3,
-      "c": 5,
-      "f": 1
-     },
-     {
-      "nome": "Salsiccia fresca",
-      "g": 75,
-      "kcal": 228,
-      "p": 12,
-      "c": 0,
-      "f": 20
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 700,
-    "p": 28,
-    "c": 96,
-    "f": 21
-   }
-  },
-  {
-   "id": 12,
-   "name": "Noodles con Gamberi",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/pr-12",
-   "desc": "NOODLES con MAZZANCOLLE al vapore, zucchine e carote saltate in padella con olio Evo, salsa di SOIA e julienne di FRITTATA.",
-   "portion": 400,
-   "kcal": 500,
-   "p": 30,
-   "c": 57,
-   "f": 16,
-   "unknown": [],
-   "ok": true,
-   "oil": 10,
-   "ing": [
-    {
-     "name": "NOODLES",
-     "g": 160
-    },
-    {
-     "name": "MAZZANCOLLE",
-     "g": 100
-    },
-    {
-     "name": "Zucchine",
      "g": 80
     },
     {
-     "name": "Carote",
-     "g": 60
-    },
-    {
-     "name": "FRITTATA",
-     "g": 60
-    }
-   ],
-   "ai": {
-    "sig": "[\"Noodles con Gamberi\",\"NOODLES con MAZZANCOLLE al vapore, zucchine e carote saltate in padella con olio Evo, salsa di SOIA e julienne di FRITTATA.\",400,[{\"name\":\"NOODLES\",\"g\":160},{\"name\":\"MAZZANCOLLE\",\"g\":100},{\"name\":\"Zucchine\",\"g\":80},{\"name\":\"Carote\",\"g\":60},{\"name\":\"FRITTATA\",\"g\":60}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "160 g di noodles secchi non starebbero in una porzione da 400 g: li conto già pronti (umidi). Aggiungo olio e salsa di soia della descrizione.",
-    "ingredienti": [
-     {
-      "nome": "Noodles pronti",
-      "g": 160,
-      "kcal": 240,
-      "p": 6,
-      "c": 48,
-      "f": 2
-     },
-     {
-      "nome": "Mazzancolle",
-      "g": 100,
-      "kcal": 71,
-      "p": 14,
-      "c": 3,
-      "f": 1
-     },
-     {
-      "nome": "Zucchine",
-      "g": 80,
-      "kcal": 13,
-      "p": 1,
-      "c": 1,
-      "f": 0
-     },
-     {
-      "nome": "Carote",
-      "g": 60,
-      "kcal": 21,
-      "p": 1,
-      "c": 5,
-      "f": 0
-     },
-     {
-      "nome": "Frittata",
-      "g": 60,
-      "kcal": 77,
-      "p": 7,
-      "c": 0,
-      "f": 5
-     },
-     {
-      "nome": "Olio (stimato)",
-      "g": 8,
-      "kcal": 72,
-      "p": 0,
-      "c": 0,
-      "f": 8
-     },
-     {
-      "nome": "Salsa di soia (stimata)",
-      "g": 10,
-      "kcal": 6,
-      "p": 1,
-      "c": 1,
-      "f": 0
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 520,
-    "p": 31,
-    "c": 59,
-    "f": 18
-   }
-  },
-  {
-   "id": 2421,
-   "name": "Maltagliati con Fagioli",
-   "price": "€11,00",
-   "url": "https://www.nutreetionlab.com/it/piatti/maltagliati-con-fagioli/pr-2421",
-   "desc": "Zuppa tradizionale di fagioli cotta lentamente con cipolla non soffritta, salsa di pomodoro, patate al vapore e BRODO VEGETALE. MALTAGLIATI, olio Evo e GRANA.",
-   "portion": 450,
-   "kcal": 600,
-   "p": 26,
-   "c": 85,
-   "f": 16,
-   "unknown": [],
-   "ok": true,
-   "ing": [
-    {
-     "name": "Patate",
-     "g": 80
-    },
-    {
-     "name": "Fagioli",
-     "g": 70
-    },
-    {
-     "name": "MALTAGLIATI",
-     "g": 50
+     "name": "Fave",
+     "g": 30
     },
     {
      "name": "BRODO VEGETALE",
      "g": 100
     },
     {
+     "name": "SEDANO",
+     "g": 10
+    },
+    {
+     "name": "Carote",
+     "g": 10
+    },
+    {
      "name": "Cipolla",
-     "g": 20
-    },
-    {
-     "name": "Salsa di pomodoro",
-     "g": 10
-    },
-    {
-     "name": "GRANA",
-     "g": 10
-    },
-    {
-     "name": "Olio Evo",
      "g": 10
     }
-   ],
-   "ai": {
-    "sig": "[\"Maltagliati con Fagioli\",\"Zuppa tradizionale di fagioli cotta lentamente con cipolla non soffritta, salsa di pomodoro, patate al vapore e BRODO VEGETALE. MALTAGLIATI, olio Evo e GRANA.\",450,[{\"name\":\"Patate\",\"g\":80},{\"name\":\"Fagioli\",\"g\":70},{\"name\":\"MALTAGLIATI\",\"g\":50},{\"name\":\"BRODO VEGETALE\",\"g\":100},{\"name\":\"Cipolla\",\"g\":20},{\"name\":\"Salsa di pomodoro\",\"g\":10},{\"name\":\"GRANA\",\"g\":10},{\"name\":\"Olio Evo\",\"g\":10}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "Fagioli contati secchi (crudi), come dice il sito e coerente con la porzione da 450 g; se fossero già cotti sarebbero circa 480 kcal e 19 g di proteine.",
-    "ingredienti": [
-     {
-      "nome": "Patate",
-      "g": 80,
-      "kcal": 68,
-      "p": 2,
-      "c": 14,
-      "f": 0
-     },
-     {
-      "nome": "Fagioli borlotti secchi",
-      "g": 70,
-      "kcal": 204,
-      "p": 14,
-      "c": 33,
-      "f": 1
-     },
-     {
-      "nome": "Maltagliati all'uovo",
-      "g": 50,
-      "kcal": 185,
-      "p": 7,
-      "c": 35,
-      "f": 2
-     },
-     {
-      "nome": "Brodo vegetale",
-      "g": 100,
-      "kcal": 5,
-      "p": 1,
-      "c": 1,
-      "f": 0
-     },
-     {
-      "nome": "Cipolla",
-      "g": 20,
-      "kcal": 6,
-      "p": 0,
-      "c": 1,
-      "f": 0
-     },
-     {
-      "nome": "Salsa di pomodoro",
-      "g": 10,
-      "kcal": 3,
-      "p": 0,
-      "c": 1,
-      "f": 0
-     },
-     {
-      "nome": "Grana",
-      "g": 10,
-      "kcal": 39,
-      "p": 3,
-      "c": 0,
-      "f": 3
-     },
-     {
-      "nome": "Olio",
-      "g": 10,
-      "kcal": 90,
-      "p": 0,
-      "c": 0,
-      "f": 10
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 460,
-    "p": 17,
-    "c": 63,
-    "f": 15
-   }
+   ]
   },
   {
-   "id": 1181,
-   "name": "Basmati e Salmone",
-   "price": "€11,50",
-   "url": "https://www.nutreetionlab.com/it/piatti/riso-basmati-e-salmone/pr-1181",
+   "id": 2312,
+   "name": "Orata alla Ligure",
+   "price": "€10,90",
+   "url": "https://www.nutreetionlab.com/it/piatti/orata-alla-ligure/pr-2312",
+   "desc": "Filetto di ORATA cotto a bassa temperatura accompagnato da patate al vapore, pomodorini ciliegini rossi confit( ), PINOLI tostati, acqua, sale",
+   "portion": 350,
+   "kcal": 390,
+   "p": 32,
+   "c": 40,
+   "f": 11,
+   "unknown": [
+    "Capperi"
+   ],
+   "ok": true,
+   "ing": [
+    {
+     "name": "Patate novelle",
+     "g": 200
+    },
+    {
+     "name": "Filetto di ORATA",
+     "g": 130
+    },
+    {
+     "name": "Pomodori al forno",
+     "g": 105
+    },
+    {
+     "name": "Olive riviera",
+     "g": 15
+    },
+    {
+     "name": "PINOLI tostati",
+     "g": 5
+    },
+    {
+     "name": "Capperi",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": 2631,
+   "name": "Lonzino di Maiale al Pepe rosa",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/lonzino-di-maiale-al-pepe-rosa/pr-2631",
+   "desc": "Lonza di maiale cotta a bassa temperatura ricoperta da una salsa di cottura mantecata con PANNA e pepe rosa. Il tutto contornato da indivia al forno.",
+   "portion": 350,
+   "kcal": 280,
+   "p": 32,
+   "c": 14,
+   "f": 11,
+   "unknown": [
+    "Demiglace"
+   ],
+   "ok": true,
+   "ing": [
+    {
+     "name": "Arrosto di maiale",
+     "g": 140
+    },
+    {
+     "name": "Demiglace",
+     "g": 60
+    },
+    {
+     "name": "Melanzane",
+     "g": 160
+    }
+   ]
+  },
+  {
+   "id": 1177,
+   "name": "Il Tacchino",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/insalata-di-tacchino/pr-1177",
    "desc": "",
    "portion": 350,
-   "kcal": 540,
-   "p": 31,
+   "kcal": 390,
+   "p": 37,
    "c": 60,
-   "f": 20,
+   "f": 2,
    "unknown": [],
    "ok": true,
    "ing": [
     {
-     "name": "Cavolfiore",
+     "name": "Tacchino",
      "g": 130
     },
     {
-     "name": "SALMONE",
+     "name": "Zucchine grigliate",
+     "g": 130
+    },
+    {
+     "name": "Riso rosso",
+     "g": 70
+    }
+   ]
+  },
+  {
+   "id": 2674,
+   "name": "Gnocchi allo Stufato",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/gnocchi-allo-stufato/pr-2674",
+   "desc": "GNOCCHI di patate con stufato di carne mista (manzo e maiale) sfumato al vino bianco e cotta su fondo di SEDANO, carota, cipolla e pomodoro.",
+   "portion": 400,
+   "kcal": 530,
+   "p": 29,
+   "c": 83,
+   "f": 8,
+   "unknown": [],
+   "ok": true,
+   "ing": [
+    {
+     "name": "GNOCCHI di patate",
+     "g": 250
+    },
+    {
+     "name": "Salsa stufato di carne mista (manzo e maiale)",
+     "g": 100
+    }
+   ]
+  },
+  {
+   "id": 1118,
+   "name": "Gamberetti Zucchine e Lime",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/gamberetti-e-zucchine/pr-1118",
+   "desc": "Mazzancolle al forno con prezzemolo, riso venere, zucchine al forno grigliate e olio Evo.allergeni : Crostacei e derivati.Consumare entro 5 gg",
+   "portion": 350,
+   "kcal": 460,
+   "p": 25,
+   "c": 62,
+   "f": 13,
+   "unknown": [
+    "Fetta di lime"
+   ],
+   "ok": true,
+   "oil": 10,
+   "ing": [
+    {
+     "name": "MAZZANCOLLE",
+     "g": 130
+    },
+    {
+     "name": "Zucchine al forno",
      "g": 120
     },
     {
-     "name": "Riso Basmati",
+     "name": "Riso venere",
      "g": 70
+    },
+    {
+     "name": "Fetta di lime",
+     "g": 20
     }
-   ],
-   "ai": {
-    "sig": "[\"Basmati e Salmone\",\"\",350,[{\"name\":\"Cavolfiore\",\"g\":130},{\"name\":\"SALMONE\",\"g\":120},{\"name\":\"Riso Basmati\",\"g\":70}]]",
-    "model": "claude-opus-5-5",
-    "date": "2026-12-21",
-    "nota": "Salmone fresco (CREA 18 g di proteine e 12 g di grassi ogni 100 g); aggiungo 5 g d'olio non indicato.",
-    "ingredienti": [
-     {
-      "nome": "Cavolfiore",
-      "g": 130,
-      "kcal": 39,
-      "p": 4,
-      "c": 4,
-      "f": 0
-     },
-     {
-      "nome": "Salmone",
-      "g": 120,
-      "kcal": 222,
-      "p": 22,
-      "c": 0,
-      "f": 14
-     },
-     {
-      "nome": "Riso basmati",
-      "g": 70,
-      "kcal": 232,
-      "p": 5,
-      "c": 56,
-      "f": 0
-     },
-     {
-      "nome": "Olio (stimato)",
-      "g": 5,
-      "kcal": 45,
-      "p": 0,
-      "c": 0,
-      "f": 5
-     }
-    ]
-   },
-   "tab": {
-    "kcal": 480,
-    "p": 30,
-    "c": 64,
-    "f": 14
-   }
+   ]
+  },
+  {
+   "id": 2442,
+   "name": "Burger di Spinaci",
+   "price": "€11,00",
+   "url": "https://www.nutreetionlab.com/it/piatti/hamburger-di-spinaci/pr-2442",
+   "desc": "Burger di spinaci adagiati su riso bianco cotto e carote al vapore.",
+   "portion": 380,
+   "kcal": 410,
+   "p": 13,
+   "c": 91,
+   "f": 1,
+   "unknown": [],
+   "ok": true,
+   "ing": [
+    {
+     "name": "Burger di spinaci",
+     "g": 160
+    },
+    {
+     "name": "Riso basmati",
+     "g": 100
+    },
+    {
+     "name": "Carote",
+     "g": 100
+    }
+   ]
   }
  ],
- "updated": "2026-12-19T12:59:10.094Z",
- "checked": "2026-12-21T15:59:08.191Z",
- "week": "2026-12-21"
+ "updated": "2026-12-26T19:21:26.871Z",
+ "checked": "2026-12-26T19:21:26.871Z",
+ "week": "2026-12-28"
 }
