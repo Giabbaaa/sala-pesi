@@ -56,6 +56,34 @@
    ]
   },
   {
+   "id": 2677,
+   "name": "Spiedini di Mazzancolle Gratinate e Misticanza",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/spiedini-di-mazzancolle-gratinate-e-misticanza/pr-2677",
+   "desc": "Spiedini di MAZZANCOLLE gratinate (ricoperti di PANGRATTATO) cotti con friggitrice ad aria professionale contornati da insalata misticanza, carote, pomodori e fetta di lime.",
+   "portion": 300,
+   "kcal": 60,
+   "p": 7,
+   "c": 7,
+   "f": 1,
+   "unknown": [],
+   "ok": true,
+   "ing": [
+    {
+     "name": "Spiedini di MAZZANCOLLE 3 pz -",
+     "g": 44
+    },
+    {
+     "name": "Insalata misticanza ( carote, pomodori)",
+     "g": 100
+    },
+    {
+     "name": "Fetta di limone",
+     "g": 20
+    }
+   ]
+  },
+  {
    "id": 2312,
    "name": "Orata alla Ligure",
    "price": "€10,90",
@@ -124,6 +152,32 @@
     {
      "name": "Melanzane",
      "g": 160
+    }
+   ]
+  },
+  {
+   "id": 2676,
+   "name": "Insalata di Sgombro",
+   "price": "€11,50",
+   "url": "https://www.nutreetionlab.com/it/piatti/insalata-di-sgombro/pr-2676",
+   "desc": "Insalata misticanza composta da cappuccio, radicchio, carote e pomodori accompagnata da SGOMBRO sgocciolato.",
+   "portion": 270,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "unknown": [
+    "SGOMBRO sgocciolato"
+   ],
+   "ok": false,
+   "ing": [
+    {
+     "name": "SGOMBRO sgocciolato",
+     "g": 100
+    },
+    {
+     "name": "Insalata misticanza (cappuccio, radicchio, carote, pomodori)",
+     "g": 170
     }
    ]
   },
@@ -243,7 +297,7 @@
    ]
   }
  ],
- "updated": "2026-12-26T19:21:26.871Z",
- "checked": "2026-12-27T15:59:05.999Z",
+ "updated": "2026-12-28T13:59:30.345Z",
+ "checked": "2026-12-28T13:59:30.345Z",
  "week": "2026-12-28"
 }
